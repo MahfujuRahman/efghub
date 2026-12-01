@@ -12,6 +12,8 @@
 /.phpunit.cache
 /.vscode
 /.zed
+/.junie
+/.claude
 /auth.json
 /node_modules
 /public/build
