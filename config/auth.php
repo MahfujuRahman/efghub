@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Admin;
 use App\Models\User;
 
 return [
@@ -38,9 +39,17 @@ return [
     */
 
     'guards' => [
+        // Customers (Vue SPA, through Sanctum's session-cookie authentication).
         'web' => [
             'driver' => 'session',
             'provider' => 'users',
+        ],
+
+        // Staff (Blade admin portal). A separate table, so a customer login can
+        // never reach the admin portal and an admin login never reaches /api/v1.
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'admins',
         ],
     ],
 
@@ -65,6 +74,11 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'admins' => [
+            'driver' => 'eloquent',
+            'model' => Admin::class,
         ],
 
         // 'users' => [

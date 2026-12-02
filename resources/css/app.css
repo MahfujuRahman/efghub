@@ -2,8 +2,113 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
 
 @theme {
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ============================================================
+   Theme tokens (social-cart-app pattern). Build every screen —
+   Vue SPA and Blade admin — with the semantic utilities below
+   (bg-page, bg-card, bg-field, text-heading, text-body,
+   text-muted, border-line, bg-accent, …). Never hard-code a
+   brand colour in a component: change it here, once.
+
+   PLACEHOLDER brand colours until the client confirms its
+   identity (decision D1). Deliberately not red (no UBS look).
+   ============================================================ */
+:root {
+    color-scheme: light;
+
+    /* surfaces */
+    --bk-page: #ffffff;
+    --bk-section: #f5f5f2;
+    --bk-sidebar: #ffffff;
+    --bk-card: #ffffff;
+    --bk-field: #ffffff;
+    --bk-chip: rgba(11, 37, 69, .05);
+    --bk-chip-hover: rgba(11, 37, 69, .09);
+    --bk-hover: rgba(11, 37, 69, .04);
+
+    /* lines */
+    --bk-line: #e4e4df;
+    --bk-line-strong: #c9c9c2;
+
+    /* text */
+    --bk-heading: #0b2545;
+    --bk-body: #1f2933;
+    --bk-muted: #52606d;
+    --bk-faint: #7b8794;
+
+    /* brand (placeholder, D1) */
+    --bk-brand: #0b2545;
+    --bk-accent: #0f766e;
+    --bk-accent-hover: #0d5f59;
+    --bk-on-accent: #ffffff;
+
+    /* status */
+    --bk-success: #15803d;
+    --bk-warning: #b45309;
+    --bk-danger: #b91c1c;
+    --bk-info: #1d4ed8;
+}
+
+@theme inline {
+    --color-page: var(--bk-page);
+    --color-section: var(--bk-section);
+    --color-sidebar: var(--bk-sidebar);
+    --color-card: var(--bk-card);
+    --color-field: var(--bk-field);
+    --color-chip: var(--bk-chip);
+    --color-chip-hover: var(--bk-chip-hover);
+    --color-hover: var(--bk-hover);
+    --color-line: var(--bk-line);
+    --color-line-strong: var(--bk-line-strong);
+    --color-heading: var(--bk-heading);
+    --color-body: var(--bk-body);
+    --color-muted: var(--bk-muted);
+    --color-faint: var(--bk-faint);
+    --color-brand: var(--bk-brand);
+    --color-accent: var(--bk-accent);
+    --color-accent-hover: var(--bk-accent-hover);
+    --color-on-accent: var(--bk-on-accent);
+    --color-success: var(--bk-success);
+    --color-warning: var(--bk-warning);
+    --color-danger: var(--bk-danger);
+    --color-info: var(--bk-info);
+}
+
+body {
+    background-color: var(--bk-page);
+    color: var(--bk-body);
+}
+
+[x-cloak],
+[v-cloak] {
+    display: none !important;
+}
+
+/* ── iziToast: follow the theme font ─────────────────────── */
+.iziToast {
+    font-family: var(--font-sans);
+}
+
+/* ── SweetAlert2: colours from the tokens ─────────────────── */
+.swal2-container .swal2-popup {
+    background: var(--bk-card);
+    color: var(--bk-body);
+    border: 1px solid var(--bk-line);
+    border-radius: .25rem;
+    font-family: var(--font-sans);
+}
+.swal2-popup .swal2-title {
+    color: var(--bk-heading);
+}
+.swal2-popup .swal2-html-container {
+    color: var(--bk-muted);
+}
+.swal2-popup .swal2-confirm {
+    background-color: var(--bk-accent);
 }

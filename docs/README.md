@@ -52,7 +52,7 @@ Status values: `Not started` · `In progress` · `Done` · `Blocked`
 | # | Phase | Milestone | Status | Completed |
 |---|---|---|---|---|
 | 01 | [Discovery, architecture & database design](phase-01-discovery-architecture.md) | M1 | Not started | — |
-| 02 | [Foundation: auth guards, roles, audit log](phase-02-foundation.md) | M2 | Not started | — |
+| 02 | [Foundation: auth guards, roles, audit log](phase-02-foundation.md) | M2 | Done | 2026-12-03 |
 | 03 | [Public website & PWA](phase-03-public-website-pwa.md) | M2 | Not started | — |
 | 04 | [Customer registration & login](phase-04-customer-auth.md) | M2 | Not started | — |
 | 05 | [Account applications (individual & corporate)](phase-05-account-applications.md) | M2 | Not started | — |
@@ -100,7 +100,7 @@ Each must be answered before the phase that depends on it starts.
 | D1 | Client brand name, logo, colours and production domain (not UBS) | Phase 03 | Client / EFG | Open |
 | D2a | Admin portal frontend | Phase 01 | Developer | **Decided 2026-12-02:** Blade + Tailwind 4 + Yajra DataTables, following the `social-cart-app` component style (see [audit](reference/social-cart-app-audit.md)) |
 | D2b | Public website + customer portal / PWA frontend | Phase 01 | Developer | **Decided 2026-12-02:** Vue 3.5 SPA (vue-router, Pinia, axios, Tailwind 4) inside this Laravel app, talking to a `/api/v1` JSON API with Sanctum cookie auth. Same code and component patterns as `social-cart-app` |
-| D3 | Packages to add (dependencies need approval): roles/permissions, passkeys, admin MFA, PDF statements, PWA tooling, Vue | Phase 01 | Developer + client approval | Open |
+| D3 | Packages to add (dependencies need approval) | Phase 01 | Developer + client approval | **Installed 2026-12-03** — see [dependencies.md](dependencies.md). Still to choose: passkey library (Phase 04), PWA tooling (Phase 03) |
 | D4 | Money storage format (DECIMAL columns with fixed scale, or integer minor units) | Phase 01 | Developer | Open |
 | D5 | Chart of accounts and accounting treatment | Phase 08 | Client's finance advisers | Open |
 | D6 | Supported currencies | Phase 08 | Client | Open |
@@ -112,6 +112,8 @@ Each must be answered before the phase that depends on it starts.
 | D12 | SMTP / email provider | Phase 04 | Client | Open |
 | D13 | VPS, repository and hosting accounts under client ownership | Phase 13 | Client / EFG | Open |
 | D14 | Written confirmation of price and timeline for the expanded scope (SPEC §19, §20.10) | Before Phase 02 | Developer + client | Open |
+| D15 | Website audience segments | Phase 03 | Client | **Decided 2026-12-03:** two segments, **Individual** and **Corporate**, matching the two account products. No Wealth segment |
+| D16 | Pre-check questions for corporate and individual applicants (country, legal form, ownership, register entry) and which answers stop the application | Phase 05 | Client's compliance advisers | Open |
 
 ## Conflicts between the documents
 

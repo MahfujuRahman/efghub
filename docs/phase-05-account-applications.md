@@ -10,7 +10,23 @@ Multi-step application forms for individual and corporate accounts that customer
 
 SPEC §5, §8 · MOU §4.3 · PROP §3.C
 
+## Design reference
+
+Flow and layout follow section 3 of [reference/design-concept.md](reference/design-concept.md):
+1. A **pre-check wizard** with one question per screen and a progress bar (corporate: country of incorporation, legal form, held by another company, register entry; final list D16).
+2. A **stepper summary card**.
+3. **Email + confirmation code** (Phase 04).
+4. The **application shell**: own header with Help, progress bar, grey canvas, white cards, sticky Next/Back bar with Next disabled until valid, save and resume.
+
+No video identification: KYC is a document + selfie upload with manual review (Phase 06).
+
 ## Tasks
+
+### Pre-check wizard
+- [ ] Corporate pre-check questions (D16), answers stored on the draft application
+- [ ] Individual pre-check questions (D16)
+- [ ] "Not eligible / come back later" outcome with an info box
+- [ ] Stepper summary card before registration
 
 ### Individual application
 - [ ] Full legal name, date of birth, nationality, country of residence, residential address, contact details

@@ -208,6 +208,9 @@ The project overview states that the admin panel is **not Vue**. Typical page st
 | 20 | Low | Brand colour `#FE2C55` hard-coded across Vue and Blade instead of a theme token | `views/admin/role/Create.vue`, `components/sidebar/link.blade.php` |
 | 21 | Medium | Base `Repository::update()` returns `bool`, but 4 repositories assign it back to the model variable (`$brand = self::update($brand, $data)`) and return it as `data`, so the caller gets `true` instead of the record | `BrandRepository.php:78`, `CategoryRepository.php:82`, `CategoryAttributeRepository.php:84`, `LocationRepository.php:91` |
 | 22 | Low | Base `Repository::countAll()` calls `static::model()::getAll()`, which doesn't exist on an Eloquent model; it would throw if called (currently unused) | `app/Repositories/Repository.php` |
+| 24 | **High** | Admin login page prints the seeded admin email and password in a "Dev credentials / Autofill" box whenever `APP_ENV=local`, and the project overview says the **live server runs with `APP_ENV=local`**. If that seeded password was never changed, anyone can open the live admin login and sign in | `resources/views/admin/auth/login.blade.php:484-500` |
+| 25 | Medium | Admin logout is a `GET` route, so any page or image link can sign an admin out (CSRF logout) | `routes/admin.php` `admin-logout` |
+| 26 | Low | Admin login always uses "remember me" (`login($admin, true)`) and returns the whole admin model as `data` | `Services/Admin/AuthService.php` |
 | 23 | Low | Only 80 of 141 repositories extend the base `Repository`; the other 61 are plain static helper classes. `model()` has no return type in any of the 81 that define it | `app/Repositories` |
 
 ---
@@ -542,3 +545,46 @@ it('refuses to suspend an account without the permission', function (): void {
         ->assertForbidden();
 });
 ```
+
+### 8.14 Admin login (checked 2026-12-03)
+
+**How it's wired in social-cart:**
+
+1. **Route file registration.** `routes/admin.php` is not in the default `withRouting(web: …)`. It's loaded in `bootstrap/app.php` → `withRouting(then: fn () => Route::middleware('web')->group(base_path('routes/admin.php')))`.
+2. **Routes** (top of `routes/admin.php`):
+   ```php
+   // Typing /ad, /adm, /admi or /admin redirects to the login page
+   Route::get('{segment}', static fn () => redirect()->route('admin.login'))
+       ->where('segment', 'ad(min)?|adm(in)?|admi(n)?|admin?')->name('admin.partial');
+
+   Route::controller(AuthController::class)->as('admin.')->group(function () {
+       Route::get('/admin-login', 'index')->name('login')->middleware('admin.guest');
+       Route::post('admin-authenticate', 'authenticate')->name('authenticate');
+       Route::get('admin-logout', 'logout')->name('logout');
+   });
+   ```
+3. **Middleware aliases** in `bootstrap/app.php`: `'admin' => AdminMiddleware`, `'admin.guest' => RedirectIfAdminLoggedIn` (a signed-in admin opening the login page goes to `admin.dashboard`), plus the Spatie `permission` / `role` aliases. `redirectGuestsTo(fn ($r) => $r->is('admin*') ? route('admin.login') : null)` sends signed-out admins to `admin.login`. Without it, Laravel looks for a `login` route that doesn't exist.
+4. **Controller** `Admin/AuthController`: `index()` returns `view('admin.auth.login')`. `authenticate(AdminLoginRequest)` calls `AuthService::login($validated, $ip, $userAgent)`, regenerates the session on success, and returns `responseReturn()` JSON with status **403** (IP not allowed) or **429 + Retry-After** (locked). `logout()` signs out, invalidates the session and regenerates the CSRF token; it redirects for a normal browser visit and returns JSON for AJAX.
+5. **Service** `Admin/AuthService::login()`, in this order:
+   - IP allow-list check, then the lock check (`RateLimiter`, key = email + IP; 5 failures → 15-minute lock, configurable in Admin Security).
+   - **Same-time password check for unknown emails** (`Hash::check` against a dummy hash).
+   - Inactive account refused.
+   - **Two-factor:** if the admin has TOTP and no code was sent, it answers `data.two_factor_required = true`. A wrong code counts as a failed attempt.
+   - On success: clear the limiter, store `admin_login_at` in the session, `Auth::guard('admin')->login($admin, true)`, update last login, write a security log line and an `admin_login_attempts` row (success / wrong password / wrong code / locked / blocked address / inactive).
+6. **View** `resources/views/admin/auth/login.blade.php` is a **standalone page** (not `admin.layout.master`) with its own `@vite`, theme script and branding. The form is `<form action="{{ route('admin.authenticate') }}" method="POST" class="login_form">`.
+7. **JS** `resources/js/helpers/login.js` (imported once by `app.js`) catches `submit` on `.login_form`:
+   - posts with axios and shows a loading button;
+   - on success: toast, then redirect to `response.route` after 1 s;
+   - if `response.data.two_factor_required`: un-hides `#twoFactorField` and focuses the code input, and the same form is sent again with `code`;
+   - 422 errors go under each field (`#<name>Error`).
+   - Also defines the show/hide password toggle.
+
+**Our version:**
+- Same registration through `withRouting(then:)`, the same route names (`admin.login`, `admin.authenticate`, `admin.logout`), `admin.guest` + `redirectGuestsTo`, the same controller → `AuthService` split, the same lock / dummy-hash / IP allow-list / TOTP-second-step logic, the `admin_login_attempts` table, a standalone login Blade page and `.login_form` JS.
+- **Fixes:**
+  - **No credentials on the login page in any environment.** The first Super Admin comes from a documented artisan command (Phase 02), and test admins come from seeders that print nothing on screen.
+  - **Logout is `POST`.**
+  - **No "remember me" for admins** (session limits from `AdminMiddleware` apply).
+  - Return only `{ redirect }`, not the admin model.
+  - **TOTP is required for every admin** (SPEC §15).
+  - The login path is set in config, so production can use a non-obvious path or an admin subdomain (MOU §8.1.7 "appropriately secured access route"). The `{segment}` partial-path redirect is **not** copied, because it advertises where the admin login is.

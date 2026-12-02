@@ -37,6 +37,7 @@ SPEC §17, §18, §20 · MOU §8, §13, §15, §16, §18 · PROP §6, §9, §12
 - [ ] Domain confirmed and legally cleared (D1, MOU §8.5)
 - [ ] DNS, SSL, HTTPS
 - [ ] Admin portal on secured route/subdomain
+- [ ] `APP_ENV=production` and `APP_DEBUG=false` on the live server (otherwise the local demo login box and demo admin appear); confirm no `admin@example.com` account exists on production
 - [ ] Production smoke test through the domain
 
 ### Handover (SPEC §18, MOU §16)
