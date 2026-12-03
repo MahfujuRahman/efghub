@@ -36,6 +36,27 @@ We take the **structure, navigation model, flow and UX patterns**. We do **not**
 
 **Website pages (PROP §3.A):** Homepage · Individual and Corporate homes · Financial services and solutions per segment · How to open an account · About the Company · Contact and support · FAQs · Security · Customer login · Apply / Open an Account · Privacy policy · Terms and conditions · Install the app · 404/offline. The full sitemap with routes is in [Phase 03](../phase-03-public-website-pwa.md).
 
+### Main home page (reference: `/ch/en.html`, studied 2026-12-04)
+
+Top to bottom:
+1. **Header**: logo + country label · language · Locations · Security (outlined) · Help and contact · Login (filled). Second row: the segment tabs, plus "More".
+2. **Promo hero**: a full-width coloured band with a large graphic on the right and a **white card on the left** (thin accent bar, title, one line of text, filled CTA button "Benefit now ›").
+3. **"How can we help?"**: a grid of **topic tiles** (3 per row on desktop), each a white bordered box with a small line icon, a label and a chevron. Topics: Accounts and cards · Payment transactions · Mortgages · Pension · Investing · Digital banking.
+4. **"Advice and products"**: **3 columns, one per segment** (title, short paragraph, "Overview ›" link).
+5. **Feature rows**: alternating **image + text blocks** on a warm grey or white background (heading, paragraph, outlined button "Read now ›").
+6. **"About us"**: a large photo with a text block and a list of company links.
+7. **Fraud warning**: a short "Be aware of fraudsters!" notice with advice.
+8. **Footer**: 4-column links on warm grey, then legal links.
+
+**Our home page** keeps that order, with our own content and the two segments:
+- hero card with "Open an account";
+- "How can we help?" tiles: Open an account · Accounts · Deposits · Security · Help;
+- two segment columns, Individual and Corporate;
+- 1–2 feature rows: how account opening works, our security;
+- About the company;
+- a fraud/security notice;
+- the footer with the company disclosure.
+
 ---
 
 ## 2. Header, page and footer layout

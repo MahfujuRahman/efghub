@@ -44,12 +44,12 @@ class AuditLogRepository extends Repository
         ?Admin $admin = null,
         ?string $reason = null,
         ?int $userId = null,
-    ): AuditLog {
+    ): Model {
         $admin ??= Auth::guard('admin')->user();
         $request = self::currentRequest();
         $request?->attributes->set(self::REQUEST_RECORDED, true);
 
-        return AuditLog::query()->create([
+        return self::create([
             'admin_id' => $admin?->getKey(),
             'user_id' => $userId,
             'actor_type' => $admin ? 'admin' : 'system',
@@ -69,11 +69,11 @@ class AuditLogRepository extends Repository
      *
      * @param  array<string, mixed>  $meta
      */
-    public static function recordUser(string $action, User|int $user, ?Model $subject = null, array $meta = []): AuditLog
+    public static function recordUser(string $action, User|int $user, ?Model $subject = null, array $meta = []): Model
     {
         $request = self::currentRequest();
 
-        return AuditLog::query()->create([
+        return self::create([
             'admin_id' => null,
             'user_id' => $user instanceof User ? $user->getKey() : $user,
             'actor_type' => 'user',

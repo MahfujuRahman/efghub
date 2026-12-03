@@ -57,6 +57,7 @@ final class AdminPermissions
         'Customers' => ['customer', 'application', 'kyc-document'],
         'Accounts' => ['account', 'account-hold'],
         'Finance' => ['deposit', 'bank-transaction', 'ledger', 'reconciliation', 'report'],
+        'Website' => ['page', 'banner', 'faq', 'seo-meta', 'contact-message', 'branding', 'general-setting'],
         'Staff & security' => ['admin-user', 'role', 'audit-log', 'login-attempt'],
     ];
 

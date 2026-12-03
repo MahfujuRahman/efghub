@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
     <title>{{ config('app.name') }} | Admin Access</title>
-    @vite(['resources/css/app.css', 'resources/js/admin.js'])
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body class="flex min-h-full flex-col bg-page font-sans text-body antialiased">
 {{--

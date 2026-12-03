@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\LoginAttempt;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
 class LoginAttemptRepository extends Repository
@@ -20,8 +21,8 @@ class LoginAttemptRepository extends Repository
         ?string $userAgent,
         ?int $adminId = null,
         ?int $userId = null,
-    ): LoginAttempt {
-        return LoginAttempt::query()->create([
+    ): Model {
+        return self::create([
             'guard' => $guard,
             'email' => Str::limit(Str::lower(trim($email)), 191, ''),
             'admin_id' => $adminId,

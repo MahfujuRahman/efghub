@@ -9,10 +9,11 @@ export default defineConfig({
         laravel({
             // app.js  → Vue SPA (public website + customer portal)
             // admin.js → Blade admin portal helpers and Vue islands
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/admin.js'],
+            // admin.css → app.css + DataTables and Quill styles (admin only)
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/admin.css', 'resources/js/admin.js'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
+                bunny('Inter', {
                     weights: [300, 400, 500, 600],
                 }),
             ],

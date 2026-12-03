@@ -180,6 +180,59 @@ actions['fill-demo-login'] = (button) => {
     }
 };
 
+// DataTable row buttons (social-cart-app deleteItem / changeStatus, no inline onclick): x-action renders
+// <button data-action="delete-item|change-status" data-url="…">. Both confirm first; the status change is a POST.
+const runRowAction = async (button, request, confirmText, confirmButtonText) => {
+    const url = button.dataset.url;
+
+    if (!url) {
+        window.$toast('The action address is missing.', 'error');
+        return;
+    }
+
+    if (!(await confirmSubmission(confirmText, confirmButtonText))) {
+        return;
+    }
+
+    try {
+        const { data: response } = await request(url);
+        window.$toast(response.message, response.flash_type || (response.status ? 'success' : 'error'));
+        goTo(response.redirect_to, response.delay);
+    } catch (error) {
+        window.$toast(error.response?.data?.message || GENERIC_ERROR, 'error');
+    }
+};
+
+actions['delete-item'] = (button) => runRowAction(button, (url) => window.axios.delete(url), "You won't be able to revert this!", 'Yes, delete it');
+
+actions['change-status'] = (button) => runRowAction(button, (url) => window.axios.post(url), 'You want to change the status.', 'Yes, change it');
+
+// Filter panel above a DataTable (x-filter-panel): open/close it. Filtering itself is in dataTable/datatables-tailwind.js.
+actions['toggle-filter'] = () => {
+    const filterSection = document.querySelector('.filterSection');
+
+    if (!filterSection) {
+        return;
+    }
+
+    if (filterSection.classList.contains('show')) {
+        filterSection.style.maxHeight = `${filterSection.scrollHeight}px`;
+        filterSection.style.opacity = '1';
+        requestAnimationFrame(() => {
+            filterSection.style.maxHeight = '0';
+            filterSection.style.opacity = '0';
+        });
+        filterSection.addEventListener('transitionend', () => filterSection.classList.remove('show'), { once: true });
+    } else {
+        filterSection.classList.add('show');
+        filterSection.style.maxHeight = `${filterSection.scrollHeight}px`;
+        filterSection.style.opacity = '1';
+        filterSection.addEventListener('transitionend', () => {
+            filterSection.style.maxHeight = 'none';
+        }, { once: true });
+    }
+};
+
 window.adminActions = actions;
 
 document.addEventListener('click', (event) => {

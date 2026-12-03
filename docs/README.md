@@ -53,7 +53,7 @@ Status values: `Not started` · `In progress` · `Done` · `Blocked`
 |---|---|---|---|---|
 | 01 | [Discovery, architecture & database design](phase-01-discovery-architecture.md) | M1 | Not started | — |
 | 02 | [Foundation: auth guards, roles, audit log](phase-02-foundation.md) | M2 | Done | 2026-12-03 |
-| 03 | [Public website & PWA](phase-03-public-website-pwa.md) | M2 | Not started | — |
+| 03 | [Public website & PWA](phase-03-public-website-pwa.md) | M2 | Done | 2026-12-04 |
 | 04 | [Customer registration & login](phase-04-customer-auth.md) | M2 | Not started | — |
 | 05 | [Account applications (individual & corporate)](phase-05-account-applications.md) | M2 | Not started | — |
 | 06 | [KYC documents, selfie & e-signature](phase-06-kyc-esignature.md) | M2 | Not started | — |

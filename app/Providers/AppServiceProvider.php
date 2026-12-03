@@ -36,5 +36,8 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('api', fn (Request $request): Limit => Limit::perMinute(60)->by(
             $request->user()?->getAuthIdentifier() ?: $request->ip(),
         ));
+
+        // Website contact form: 5 messages a minute per IP.
+        RateLimiter::for('contact', fn (Request $request): Limit => Limit::perMinute(5)->by('contact:'.$request->ip()));
     }
 }

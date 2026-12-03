@@ -396,6 +396,34 @@ abstract class Repository
 
 Financial repositories (journal entries, bank transactions) **do not get `update()` or `delete()`**: they override them to throw, matching the immutable models and database triggers.
 
+**Project rule (user, 2026-12-04): every repository is written like `app/Repositories/AdminRepository.php`.**
+
+```php
+class AdminRepository extends Repository
+{
+    public static function model(): string
+    {
+        return Admin::class;
+    }
+
+    public static function findByEmail(string $email): ?Model
+    {
+        return self::query()->where('email', $email)->first();
+    }
+
+    public static function updateLogin(Model $admin): void
+    {
+        $admin->update(['last_login_at' => now(), 'last_login_ip' => request()->getClientIp()]);
+    }
+}
+```
+
+- `self::query()`, `self::create()` and `self::update()`, never `Admin::query()`.
+- Generic `Model` / `?Model` / `Collection` types.
+- Small static methods named by what they find or do.
+- No `Request` parameters, no response arrays, no try/catch.
+- The service maps the request to an array, calls the repository, and returns the `{type, flashType, message, route, data, delay}` result for `responseReturn()`.
+
 ### 8.6 Service (business rules)
 
 ```php

@@ -1,37 +1,64 @@
 <template>
     <div class="flex min-h-screen flex-col bg-page text-body">
-        <header class="border-b border-line bg-card">
-            <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
-                <RouterLink :to="{ name: 'home' }" class="text-lg font-semibold text-heading">
-                    {{ appName }}
-                </RouterLink>
+        <a
+            href="#main"
+            class="sr-only z-50 bg-brand px-4 py-2 text-sm font-semibold text-on-accent focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:outline-none focus:ring-2 focus:ring-accent"
+        >
+            Skip to content
+        </a>
 
-                <nav aria-label="Main">
-                    <RouterLink
-                        to="/login"
-                        class="inline-flex items-center rounded-sm bg-accent px-4 py-2 text-sm font-medium text-on-accent hover:bg-accent-hover"
-                    >
-                        Login
-                    </RouterLink>
-                </nav>
-            </div>
-        </header>
+        <SiteHeader />
 
-        <main id="main" class="flex-1">
+        <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
             <slot />
         </main>
 
-        <footer class="border-t border-line bg-section">
-            <div class="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
-                &copy; {{ currentYear }} {{ appName }}
+        <div v-if="showPageTrail" class="border-t border-line bg-page">
+            <div class="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                <Breadcrumb />
+                <BackToTop />
             </div>
-        </footer>
+        </div>
+
+        <SiteFooter />
     </div>
 </template>
 
 <script setup>
-import { RouterLink } from 'vue-router';
+import { computed, onMounted, watch } from 'vue';
+import { useRoute } from 'vue-router';
+import { useSiteStore } from '@/stores/siteStore.js';
+import SiteHeader from '@/components/site/SiteHeader.vue';
+import SiteFooter from '@/components/site/SiteFooter.vue';
+import Breadcrumb from '@/components/site/Breadcrumb.vue';
+import BackToTop from '@/components/site/BackToTop.vue';
 
-const appName = document.querySelector('meta[name="application-name"]')?.content || '';
-const currentYear = new Date().getFullYear();
+const route = useRoute();
+const site = useSiteStore();
+
+/** "You are here" and "Back to top" on every page except the site home. */
+const showPageTrail = computed(() => route.name !== 'home');
+
+/** Uses the CMS favicon when one is uploaded. */
+watch(
+    () => site.faviconUrl,
+    (url) => {
+        if (!url) {
+            return;
+        }
+
+        let link = document.querySelector('link[rel="icon"]');
+
+        if (!link) {
+            link = document.createElement('link');
+            link.setAttribute('rel', 'icon');
+            document.head.appendChild(link);
+        }
+
+        link.setAttribute('href', url);
+    },
+    { immediate: true },
+);
+
+onMounted(() => site.load());
 </script>

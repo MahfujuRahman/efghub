@@ -1,5 +1,9 @@
 <?php
 
+use App\Http\Controllers\ManifestController;
+use App\Http\Controllers\RobotsController;
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -14,6 +18,10 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('/robots.txt', [RobotsController::class, 'index'])->name('robots');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap.index');
+Route::get('/manifest.webmanifest', [ManifestController::class, 'show'])->name('manifest');
+
 $excludedPrefixes = implode('|', [
     'admin',
     'api',
@@ -23,6 +31,6 @@ $excludedPrefixes = implode('|', [
     'storage',
 ]);
 
-Route::view('/{any?}', 'app')
+Route::get('/{any?}', [SpaController::class, 'show'])
     ->where('any', '^(?!(?:'.$excludedPrefixes.')(?:/|$)).*$')
     ->name('spa');

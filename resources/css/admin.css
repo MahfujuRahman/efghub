@@ -1,0 +1,8 @@
+/* ============================================================
+   Admin portal stylesheet (Blade). The theme tokens and Tailwind
+   come from app.css; DataTables and the Quill editor styles are
+   admin-only, so the public SPA (app.css) never loads them.
+   ============================================================ */
+@import './app.css';
+@import './datatables.css';
+@import './quill.css';

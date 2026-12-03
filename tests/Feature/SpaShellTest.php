@@ -13,6 +13,28 @@ it('serves the spa shell for deep client-side paths', function (): void {
         ->assertSee('id="app"', false);
 });
 
+it('serves the spa shell for every public website page', function (string $path): void {
+    $this->get($path)
+        ->assertOk()
+        ->assertSee('id="app"', false);
+})->with([
+    '/individual',
+    '/corporate',
+    '/individual/services',
+    '/corporate/services',
+    '/individual/open-account',
+    '/corporate/open-account',
+    '/about',
+    '/contact',
+    '/faq',
+    '/security',
+    '/privacy',
+    '/terms',
+    '/install',
+    '/apply',
+    '/login',
+]);
+
 it('does not serve the spa shell for unknown api paths', function (): void {
     $this->getJson('/api/v1/does-not-exist')
         ->assertNotFound()

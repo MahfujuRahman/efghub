@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>@hasSection('title')@yield('title') · @endif{{ config('app.name') }} {{ __('Admin') }}</title>
-    @vite(['resources/css/app.css', 'resources/js/admin.js'])
+    @php($branding = \App\Repositories\BrandingSettingRepository::config())
+    @if ($branding['favicon']?->url)
+        <link rel="icon" href="{{ $branding['favicon']->url }}">
+    @else
+        <link rel="icon" href="{{ asset('favicon.ico') }}">
+    @endif
+    <title>@hasSection('title')@yield('title') · @endif{{ $branding['site_name'] }} {{ __('Admin') }}</title>
+    @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     @stack('styles')
 </head>
 <body class="h-full bg-section font-sans text-body antialiased">
@@ -27,6 +33,6 @@
         </main>
     </div>
 
-    @stack('scripts')
+    @include('admin.layout.partials.scripts')
 </body>
 </html>

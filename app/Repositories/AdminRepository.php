@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\Admin;
+use Illuminate\Database\Eloquent\Model;
 
 class AdminRepository extends Repository
 {
@@ -11,12 +12,12 @@ class AdminRepository extends Repository
         return Admin::class;
     }
 
-    public static function findByEmail(string $email): ?Admin
+    public static function findByEmail(string $email): ?Model
     {
-        return Admin::query()->where('email', $email)->first();
+        return self::query()->where('email', $email)->first();
     }
 
-    public static function updateLogin(Admin $admin): void
+    public static function updateLogin(Model $admin): void
     {
         $admin->update([
             'last_login_at' => now(),
@@ -26,6 +27,6 @@ class AdminRepository extends Repository
 
     public static function superAdminExists(): bool
     {
-        return Admin::query()->role(Admin::SUPER_ADMIN_ROLE)->exists();
+        return self::query()->role(Admin::SUPER_ADMIN_ROLE)->exists();
     }
 }

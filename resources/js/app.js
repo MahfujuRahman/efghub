@@ -1,4 +1,5 @@
 import './bootstrap.js';
+import './pwa.js';
 
 import { createApp } from 'vue';
 import { createPinia } from 'pinia';
