@@ -11,6 +11,8 @@
     @else
         <link rel="icon" href="{{ asset('favicon.ico') }}">
     @endif
+    {{-- Saved theme and sidebar state, applied before first paint (no inline script, CSP-ready). --}}
+    <script src="{{ asset('assets/admin/js/admin-theme.js') }}"></script>
     <title>@hasSection('title')@yield('title') · @endif{{ $branding['site_name'] }} {{ __('Admin') }}</title>
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
     @stack('styles')

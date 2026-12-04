@@ -2,16 +2,16 @@
     <footer class="border-t border-line bg-section">
         <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
             <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-                <nav v-for="column in footerColumns" :key="column.title" :aria-label="column.title">
+                <nav v-for="column in columns" :key="column.title" :aria-label="column.title">
                     <h2 class="text-sm font-semibold text-heading">{{ column.title }}</h2>
                     <ul class="mt-4 space-y-2.5">
-                        <li v-for="link in column.links" :key="link.label">
-                            <RouterLink
-                                :to="link.to"
+                        <li v-for="link in column.links" :key="`${link.label}-${link.url}`">
+                            <SmartLink
+                                :href="link.url"
                                 class="text-sm text-muted hover:text-heading hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                             >
                                 {{ link.label }}
-                            </RouterLink>
+                            </SmartLink>
                         </li>
                     </ul>
                 </nav>
@@ -66,15 +66,15 @@
 
             <div class="mt-8 flex flex-col gap-3 border-t border-line pt-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
                 <p>&copy; {{ currentYear }} {{ site.siteName }}</p>
-                <nav aria-label="Legal">
+                <nav v-if="legalLinks.length" aria-label="Legal">
                     <ul class="flex flex-wrap gap-x-6 gap-y-2">
-                        <li v-for="link in legalLinks" :key="link.label">
-                            <RouterLink
-                                :to="link.to"
+                        <li v-for="link in legalLinks" :key="`${link.label}-${link.url}`">
+                            <SmartLink
+                                :href="link.url"
                                 class="hover:text-heading hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                             >
                                 {{ link.label }}
-                            </RouterLink>
+                            </SmartLink>
                         </li>
                     </ul>
                 </nav>
@@ -85,14 +85,19 @@
 
 <script setup>
 import { computed } from 'vue';
-import { RouterLink } from 'vue-router';
 import { useSiteStore } from '@/stores/siteStore.js';
-import { footerColumns, legalLinks } from '@/route/siteNavigation.js';
+import { footerColumns } from '@/route/siteNavigation.js';
+import { useMenu } from '@/composables/useMenu.js';
 import SiteIcon from './SiteIcon.vue';
 import SmartLink from './SmartLink.vue';
 
 const site = useSiteStore();
 const currentYear = new Date().getFullYear();
+
+// Links: Admin → Website → Menus ("Footer — … column", "Footer — legal links"). An empty column is hidden.
+const columnMenus = footerColumns.map((column) => ({ title: column.title, links: useMenu(column.location) }));
+const columns = computed(() => columnMenus.map((column) => ({ title: column.title, links: column.links.value })).filter((column) => column.links.length));
+const legalLinks = useMenu('footer_legal');
 
 const socialLabels = { linkedin: 'LinkedIn', x: 'X', facebook: 'Facebook', instagram: 'Instagram', youtube: 'YouTube' };
 

@@ -2,9 +2,11 @@
 
 namespace App\Services\Api\V1;
 
+use App\Enums\MenuLocationEnum;
 use App\Repositories\BannerRepository;
 use App\Repositories\ContactMessageRepository;
 use App\Repositories\FaqRepository;
+use App\Repositories\MenuItemRepository;
 use App\Repositories\PageRepository;
 use App\Repositories\SeoMetaRepository;
 use Illuminate\Database\Eloquent\Collection;
@@ -31,6 +33,22 @@ class CmsService
     public function banners(Request $request): Collection
     {
         return BannerRepository::liveList($this->queryString($request, 'position'), $this->queryString($request, 'segment'));
+    }
+
+    /**
+     * Active menu links grouped by location; every location is present, empty when it has no links.
+     *
+     * @return array<string, array<int, array{label: string, url: string, icon: ?string}>>
+     */
+    public function menus(): array
+    {
+        $menus = array_fill_keys(MenuLocationEnum::getValuesForMigration(), []);
+
+        foreach (MenuItemRepository::activeList() as $item) {
+            $menus[$item->location->value][] = ['label' => $item->label, 'url' => $item->url, 'icon' => $item->icon];
+        }
+
+        return $menus;
     }
 
     public function seoMeta(string $pageKey): ?Model

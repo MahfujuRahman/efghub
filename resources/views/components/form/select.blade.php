@@ -36,7 +36,7 @@
         aria-describedby="error-{{ $id }}"
         @if ($hasError) aria-invalid="true" @endif
         {{ $attributes->class([
-            'block w-full rounded-sm border bg-field px-3 py-2.5 text-sm text-heading',
+            'select-field block w-full rounded-sm border bg-field px-3 py-2.5 text-sm text-heading',
             'focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25',
             'border-danger' => $hasError,
             'border-line-strong' => ! $hasError,

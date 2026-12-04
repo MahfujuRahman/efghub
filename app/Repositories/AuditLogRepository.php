@@ -5,6 +5,7 @@ namespace App\Repositories;
 use App\Models\Admin;
 use App\Models\AuditLog;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -144,5 +145,15 @@ class AuditLogRepository extends Repository
             'ip_address' => $request?->ip(),
             'user_agent' => $request ? Str::limit((string) $request->userAgent(), 497) : null,
         ];
+    }
+
+    /**
+     * The latest recorded actions with who did them, newest first.
+     *
+     * @return Collection<int, Model>
+     */
+    public static function recent(int $limit): Collection
+    {
+        return self::query()->with('admin:id,name')->latest('id')->limit($limit)->get();
     }
 }

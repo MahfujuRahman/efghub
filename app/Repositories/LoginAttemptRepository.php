@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Models\LoginAttempt;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -31,5 +32,15 @@ class LoginAttemptRepository extends Repository
             'ip_address' => $ip,
             'user_agent' => Str::limit((string) $userAgent, 255, ''),
         ]);
+    }
+
+    /**
+     * The latest admin-panel sign-in tries, newest first.
+     *
+     * @return Collection<int, Model>
+     */
+    public static function recentAdminAttempts(int $limit): Collection
+    {
+        return self::query()->where('guard', LoginAttempt::GUARD_ADMIN)->latest('id')->limit($limit)->get();
     }
 }

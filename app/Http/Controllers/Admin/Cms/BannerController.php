@@ -71,6 +71,6 @@ class BannerController extends Controller
     {
         $this->bannerService->destroy($id);
 
-        return $this->responseReturn(type: 'deleted', flashType: 'success', res: 'Banner deleted successfully', route: route('admin.banner.index'), data: null, delay: 800);
+        return $this->responseReturn(type: 'deleted', flashType: 'success', res: 'Banner deleted successfully', route: '', data: null, delay: 800);
     }
 }

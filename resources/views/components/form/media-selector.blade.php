@@ -43,19 +43,19 @@
         </label>
     @endif
 
-    <label class="media-dropzone group relative flex {{ $sizeClasses }} w-full cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-sm border-2 border-dashed border-line-strong bg-field px-4 text-center transition-colors hover:border-accent/60 hover:bg-hover"
+    <label class="media-dropzone group relative flex {{ $sizeClasses }} w-full cursor-pointer flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border border-dashed border-line-strong bg-section/60 px-4 text-center transition-all hover:border-accent hover:bg-accent/5"
            data-preview-id="{{ $previewId }}"
            @if ($savedImage) data-saved-src="{{ $savedImage }}" @endif
            @if ($deleteRoute) data-delete-route="{{ $deleteRoute }}" @endif>
-        <span class="flex {{ $isCompact ? 'h-8 w-8' : 'h-11 w-11' }} items-center justify-center rounded-full border border-line bg-chip text-muted transition-colors group-hover:text-accent">
-            <i class="fas fa-cloud-arrow-up {{ $isCompact ? 'text-xs' : 'text-base' }}" aria-hidden="true"></i>
+        <span class="flex {{ $isCompact ? 'h-8 w-8' : 'h-12 w-12' }} items-center justify-center rounded-xl bg-accent/10 text-accent ring-4 ring-accent/5 transition-transform group-hover:-translate-y-0.5">
+            <i class="fas fa-cloud-arrow-up {{ $isCompact ? 'text-xs' : 'text-lg' }}" aria-hidden="true"></i>
         </span>
-        <span class="text-xs leading-snug">
+        <span class="{{ $isCompact ? 'text-xs' : 'text-sm' }} leading-snug">
             <span class="font-semibold text-accent">{{ __('Click to upload') }}</span>
             <span class="text-muted">{{ __('or drag & drop') }}</span>
         </span>
         @unless ($isCompact)
-            <span class="text-[11px] text-faint">{{ $hintText }}</span>
+            <span class="rounded-full bg-card px-2.5 py-0.5 text-[11px] text-faint ring-1 ring-line">{{ $hintText }}</span>
         @endunless
 
         {{-- Preview: the saved image in edit mode, else the transparent placeholder. --}}

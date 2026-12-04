@@ -21,10 +21,12 @@ it('shows the general settings page', function (): void {
         ->get(route('admin.general-setting.index'))
         ->assertOk()
         ->assertSee('Company disclosure')
-        ->assertSee('Fraud notice');
+        ->assertDontSee('Fraud notice');
 });
 
 it('saves the general settings and records it in the audit log', function (): void {
+    GeneralSettingRepository::updateHome(['help_heading' => 'Where can we help?', 'fraud_notice' => 'Never share your PIN.']);
+
     $this->actingAs(adminWithPermissions(['general-setting.update']), 'admin')
         ->postJson(route('admin.general-setting.update'), [
             'contact_email' => 'help@example.com',
@@ -32,7 +34,7 @@ it('saves the general settings and records it in the audit log', function (): vo
             'address' => 'Street 1, 8000 City',
             'office_hours' => 'Mon–Fri 09:00–17:00',
             'company_disclosure' => 'Example Ltd is not a bank.',
-            'fraud_notice' => "We never ask for your password.\nCall us if in doubt.",
+            'help_heading' => 'Ignored here',
             'social_links' => ['linkedin' => 'https://linkedin.com/company/example', 'x' => null, 'facebook' => null],
         ])
         ->assertOk()
@@ -44,7 +46,12 @@ it('saves the general settings and records it in the audit log', function (): vo
         'address' => 'Street 1, 8000 City',
         'office_hours' => 'Mon–Fri 09:00–17:00',
         'company_disclosure' => 'Example Ltd is not a bank.',
-        'fraud_notice' => "We never ask for your password.\nCall us if in doubt.",
+        'fraud_notice' => 'Never share your PIN.',
+        'help_heading' => 'Where can we help?',
+        'products_heading' => null,
+        'services_heading' => null,
+        'fraud_heading' => null,
+        'fraud_link_label' => null,
         'social_links' => ['linkedin' => 'https://linkedin.com/company/example', 'x' => null, 'facebook' => null],
     ]);
     expect(AuditLog::query()->where('route_name', 'admin.general-setting.update')->exists())->toBeTrue();

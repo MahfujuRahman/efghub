@@ -12,7 +12,9 @@ use App\Models\Faq;
 use App\Models\Page;
 use App\Models\SeoMeta;
 use App\Repositories\GeneralSettingRepository;
+use App\Repositories\MediaRepository;
 use Illuminate\Database\Seeder;
+use Illuminate\Http\UploadedFile;
 
 /**
  * Placeholder website content (Phase 03), so every page of the Vue website renders before the
@@ -86,6 +88,7 @@ class CmsSeeder extends Seeder
         $banners = [
             [
                 'title' => 'Banking for individuals',
+                'image' => 'hero-individual',
                 'subtitle' => self::PLACEHOLDER,
                 'button_text' => 'Open an account',
                 'link_url' => '/apply',
@@ -95,6 +98,7 @@ class CmsSeeder extends Seeder
             ],
             [
                 'title' => 'Banking for companies',
+                'image' => 'hero-corporate',
                 'subtitle' => self::PLACEHOLDER,
                 'button_text' => 'Open a corporate account',
                 'link_url' => '/apply',
@@ -104,6 +108,7 @@ class CmsSeeder extends Seeder
             ],
             [
                 'title' => 'Open your account online',
+                'image' => 'feature-account',
                 'subtitle' => self::PLACEHOLDER,
                 'button_text' => 'How it works',
                 'link_url' => '/individual/open-account',
@@ -113,6 +118,7 @@ class CmsSeeder extends Seeder
             ],
             [
                 'title' => 'Your security comes first',
+                'image' => 'feature-security',
                 'subtitle' => self::PLACEHOLDER,
                 'button_text' => 'Read more',
                 'link_url' => '/security',
@@ -120,18 +126,71 @@ class CmsSeeder extends Seeder
                 'segment' => BannerSegmentEnum::Both,
                 'sort_order' => 2,
             ],
+            [
+                'title' => 'Individual clients',
+                'image' => 'card-savings',
+                'subtitle' => self::PLACEHOLDER,
+                'button_text' => 'Overview',
+                'link_url' => '/individual',
+                'position' => BannerPositionEnum::Card,
+                'segment' => BannerSegmentEnum::Both,
+                'sort_order' => 1,
+            ],
+            [
+                'title' => 'Corporate clients',
+                'image' => 'card-advice',
+                'subtitle' => self::PLACEHOLDER,
+                'button_text' => 'Overview',
+                'link_url' => '/corporate',
+                'position' => BannerPositionEnum::Card,
+                'segment' => BannerSegmentEnum::Both,
+                'sort_order' => 2,
+            ],
+            [
+                'title' => 'Help and support',
+                'image' => 'card-payments',
+                'subtitle' => self::PLACEHOLDER,
+                'button_text' => 'Overview',
+                'link_url' => '/contact',
+                'position' => BannerPositionEnum::Card,
+                'segment' => BannerSegmentEnum::Both,
+                'sort_order' => 3,
+            ],
         ];
 
         foreach ($banners as $banner) {
+            $image = $banner['image'];
+            unset($banner['image']);
+
+            $existing = Banner::query()->where('title', $banner['title'])->where('position', $banner['position']->value)->first();
+
             Banner::query()->updateOrCreate(
                 ['title' => $banner['title'], 'position' => $banner['position']->value],
-                $banner + ['media_id' => null, 'starts_at' => null, 'ends_at' => null, 'status' => StatusEnum::Active],
+                $banner + ['media_id' => $existing?->media_id ?? $this->demoImage($image), 'starts_at' => null, 'ends_at' => null, 'status' => StatusEnum::Active],
             );
         }
     }
 
     /**
-     * Only fills the general settings that are still empty, so an admin's real details are kept.
+     * A demo photo from public/images/demo copied to the public disk like an admin upload, so the client
+     * sees real pictures until they upload their own in Website → Home page. Free Unsplash licence
+     * (https://unsplash.com/license), photos unsplash.com/photos/…: hero-individual 1JnN9QhmTGU,
+     * hero-corporate _4tpElFQemQ, card-savings jpqyfK7GB4w, card-advice YR4zsA7QwRk,
+     * card-payments Q59HmzK38eQ, feature-account TR6GDzFR0WE, feature-security C5pXRFEjq3w.
+     */
+    private function demoImage(string $name): ?int
+    {
+        $source = public_path("images/demo/{$name}.jpg");
+
+        if (! is_file($source)) {
+            return null;
+        }
+
+        return MediaRepository::storeByRequest(new UploadedFile($source, "{$name}.jpg", 'image/jpeg', null, true), 'media/banner')->id;
+    }
+
+    /**
+     * Only fills the general settings and home page texts that are still empty, so an admin's real details are kept.
      */
     private function generalSettings(): void
     {
@@ -153,6 +212,10 @@ class CmsSeeder extends Seeder
         $values['social_links'] = $current['social_links'];
 
         GeneralSettingRepository::update($values);
+
+        $homeTexts = array_intersect_key($current, array_flip(GeneralSettingRepository::HOME_FIELDS));
+        $homeTexts['fraud_notice'] = $current['fraud_notice'] ?? $values['fraud_notice'];
+        GeneralSettingRepository::updateHome($homeTexts);
     }
 
     private function seoMeta(): void

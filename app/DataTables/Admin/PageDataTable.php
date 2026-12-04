@@ -79,7 +79,7 @@ class PageDataTable extends DataTable
             Column::make('slug')->title(__('Slug')),
             Column::computed('status')->title(__('Status'))->searchable(false)->orderable(false),
             Column::make('updated_at')->title(__('Updated')),
-            Column::computed('action')->title(__('Action'))->exportable(false)->printable(false)->width(120)->searchable(false)->orderable(false)->addClass('text-center'),
+            Column::computed('action')->title(__('Action'))->exportable(false)->printable(false)->searchable(false)->orderable(false)->addClass('text-center'),
         ];
     }
 

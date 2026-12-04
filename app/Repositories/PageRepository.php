@@ -35,4 +35,20 @@ class PageRepository extends Repository
             ->where('slug', $slug)
             ->exists();
     }
+
+    public static function countWithStatus(PageStatusEnum $status): int
+    {
+        return self::query()->where('status', $status->value)->count();
+    }
+
+    /**
+     * @return Collection<int, Model>
+     */
+    public static function search(string $term, int $limit): Collection
+    {
+        return self::query()
+            ->where(fn ($query) => $query->where('title', 'like', "%{$term}%")->orWhere('slug', 'like', "%{$term}%"))
+            ->limit($limit)
+            ->get(['id', 'title', 'slug']);
+    }
 }

@@ -12,7 +12,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 /**
- * Public website content (docs/api/cms.md): pages, FAQs, banners, SEO meta and the contact form.
+ * Public website content (docs/api/cms.md): pages, FAQs, banners, menus, SEO meta and the contact form.
  */
 class CmsController extends ApiController
 {
@@ -37,6 +37,11 @@ class CmsController extends ApiController
     public function banners(Request $request): JsonResponse
     {
         return $this->respondOk(BannerResource::collection($this->cmsService->banners($request))->resolve($request));
+    }
+
+    public function menus(): JsonResponse
+    {
+        return $this->respondOk($this->cmsService->menus());
     }
 
     public function seoMeta(Request $request, string $pageKey): JsonResponse

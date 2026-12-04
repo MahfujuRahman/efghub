@@ -29,7 +29,6 @@ class GeneralSettingUpdateRequest extends FormRequest
             'address' => ['nullable', 'string', 'max:255'],
             'office_hours' => ['nullable', 'string', 'max:120'],
             'company_disclosure' => ['nullable', 'string', 'max:2000'],
-            'fraud_notice' => ['nullable', 'string', 'max:1000'],
             'social_links' => ['nullable', 'array'],
             'social_links.linkedin' => ['nullable', 'url', 'max:255'],
             'social_links.x' => ['nullable', 'url', 'max:255'],

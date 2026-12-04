@@ -62,3 +62,6 @@
 .quill-wrapper .ql-snow .ql-editor blockquote { border-left-color: var(--bk-line); color: var(--bk-muted); }
 .quill-wrapper .ql-snow .ql-editor h2 { font-size: 1.35em; font-weight: 700; }
 .quill-wrapper .ql-snow .ql-editor h3 { font-size: 1.12em; font-weight: 700; }
+
+/* Roomy writing area, so a page never feels cramped. */
+.quill-wrapper .ql-editor { min-height: 22rem; font-size: .9375rem; line-height: 1.7; }

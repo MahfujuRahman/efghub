@@ -27,6 +27,7 @@ Route::middleware('throttle:api')->as('api.v1.')->group(function (): void {
         Route::get('/pages/{slug}', 'page')->name('pages.show');
         Route::get('/faqs', 'faqs')->name('faqs.index');
         Route::get('/banners', 'banners')->name('banners.index');
+        Route::get('/menus', 'menus')->name('menus.index');
         Route::get('/seo-meta/{pageKey}', 'seoMeta')->name('seo-meta.show');
         Route::post('/contact', 'contact')->middleware('throttle:contact')->name('contact.store');
     });

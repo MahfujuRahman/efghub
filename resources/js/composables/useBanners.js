@@ -2,7 +2,7 @@ import { ref, toValue, watch } from 'vue';
 import CmsService from '../services/cms.js';
 
 /**
- * Active banners for one position ('hero' | 'feature') and segment, reloaded when
+ * Active banners for one position ('hero' | 'feature' | 'card') and segment, reloaded when
  * the segment changes (the same view serves /individual and /corporate).
  * status: 'loading' | 'ready' | 'error'.
  */

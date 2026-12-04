@@ -16,10 +16,10 @@
 ])
 
 @php
-    $base = 'group flex h-8 w-8 items-center justify-center rounded-sm border border-line bg-chip text-muted transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40';
+    $base = 'group flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-line bg-card text-muted transition-colors cursor-pointer hover:bg-chip focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40';
 @endphp
 
-<div class="status-buttons flex flex-wrap items-center justify-center gap-1.5">
+<div class="status-buttons flex flex-nowrap items-center justify-end gap-1.5">
 
     {{-- View --}}
     @if ($canView)

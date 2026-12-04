@@ -19,7 +19,7 @@
         <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
             <div>
                 <h2 class="text-lg font-semibold text-heading">{{ __('General Settings') }}</h2>
-                <p class="mt-0.5 text-sm text-muted">{{ __('Contact and company details shown in the website header, footer and contact page.') }}</p>
+                <p class="mt-0.5 text-sm text-muted">{{ __('Contact and company details shown in the website header, footer and contact page. Home page texts are in Website → Home page.') }}</p>
             </div>
             @can('general-setting.update')
                 <x-submit-button :label="__('Save Changes')" />
@@ -40,9 +40,7 @@
             <h3 class="mb-5 text-sm font-semibold text-heading">{{ __('Company') }}</h3>
             <div class="grid grid-cols-1 gap-x-6 md:grid-cols-12">
                 <x-form.textarea name="company_disclosure" :value="$general['company_disclosure']" :label="__('Company disclosure')" rows="4" col="col-span-12" />
-                <p class="col-span-12 -mt-3 mb-4 text-xs text-muted">{{ __('Legal name and what the company is, shown in the website footer. Do not present the company as a licensed bank unless it is one.') }}</p>
-                <x-form.textarea name="fraud_notice" :value="$general['fraud_notice']" :label="__('Fraud notice')" rows="3" col="col-span-12" />
-                <p class="col-span-12 -mt-3 text-xs text-muted">{{ __('Plain text, shown in the fraud notice on the website home page.') }}</p>
+                <p class="col-span-12 -mt-3 text-xs text-muted">{{ __('Legal name and what the company is, shown in the website footer. Do not present the company as a licensed bank unless it is one.') }}</p>
             </div>
         </div>
 

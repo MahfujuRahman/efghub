@@ -33,7 +33,7 @@ class BannerService
             'status' => $request->status ?? StatusEnum::Active->value,
         ]);
 
-        return ['type' => 'created', 'flashType' => 'success', 'message' => __('Banner created successfully'), 'route' => route('admin.banner.index'), 'data' => $banner, 'delay' => 1000];
+        return ['type' => 'created', 'flashType' => 'success', 'message' => __('Banner created successfully'), 'route' => $this->returnRoute($request), 'data' => $banner, 'delay' => 1000];
     }
 
     public function find(int $id): Model
@@ -63,7 +63,7 @@ class BannerService
             'status' => $request->status ?? $banner->status,
         ]);
 
-        return ['type' => 'updated', 'flashType' => 'success', 'message' => __('Banner updated successfully'), 'route' => route('admin.banner.index'), 'data' => $banner, 'delay' => 1000];
+        return ['type' => 'updated', 'flashType' => 'success', 'message' => __('Banner updated successfully'), 'route' => $this->returnRoute($request), 'data' => $banner, 'delay' => 1000];
     }
 
     /**
@@ -78,6 +78,20 @@ class BannerService
         ]);
 
         return ['type' => 'change', 'flashType' => 'success', 'message' => __('Banner status changed successfully'), 'route' => '', 'data' => null, 'delay' => 1000];
+    }
+
+    /**
+     * Back to the Home page screen (same segment tab) when the form was opened from it, else the banner list.
+     */
+    private function returnRoute(Request $request): string
+    {
+        if ($request->input('back') !== 'home-page') {
+            return route('admin.banner.index');
+        }
+
+        $segment = $request->input('back_segment');
+
+        return route('admin.home-page.index', in_array($segment, [BannerSegmentEnum::Individual->value, BannerSegmentEnum::Corporate->value], true) ? ['segment' => $segment] : []);
     }
 
     public function destroy(int $id): void

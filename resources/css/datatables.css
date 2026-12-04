@@ -56,6 +56,21 @@
     border-color: var(--bk-accent);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--bk-accent) 20%, transparent);
 }
+/* Page-length select: compact, custom chevron (same in light and dark). */
+.dt-dark .dt-length select,
+.dt-dark .dataTables_length select {
+    appearance: none;
+    -webkit-appearance: none;
+    width: auto;
+    min-width: 4.25rem;
+    padding: .4rem 1.75rem .4rem .75rem;
+    border-radius: .5rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237b8794' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .5rem center;
+    background-size: 1rem;
+}
 .dt-dark select option { background: var(--bk-field); color: var(--bk-heading); }
 
 /* ── Table ── */
@@ -162,3 +177,8 @@
 
 /* ── Empty state ── */
 .dt-dark table.dataTable td.dt-empty { text-align: center; color: var(--bk-muted); padding: 2rem; }
+
+
+/* ── Row actions: one tidy line, right-aligned, never wrapped ── */
+.dt-dark table.dataTable td:has(> .status-buttons) { white-space: nowrap; width: 1%; }
+.dt-dark table.dataTable thead th:last-child { text-align: right; }

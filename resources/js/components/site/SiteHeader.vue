@@ -7,11 +7,9 @@
                     :to="{ name: 'home' }"
                     class="flex min-w-0 items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                    <img v-if="site.logoUrl" :src="site.logoUrl" :alt="site.siteName" class="h-8 w-auto max-w-40 object-contain" />
-                    <template v-else>
-                        <span class="h-6 w-1 shrink-0 bg-accent" aria-hidden="true"></span>
-                        <span class="truncate text-lg font-semibold tracking-tight text-heading">{{ site.siteName }}</span>
-                    </template>
+                    <img v-if="site.logoUrl" :src="site.logoUrl" alt="" class="h-9 w-auto max-w-40 shrink-0 object-contain" />
+                    <span v-else class="h-6 w-1 shrink-0 bg-accent" aria-hidden="true"></span>
+                    <span :class="['truncate text-lg font-semibold tracking-tight text-heading', site.logoUrl ? 'sr-only sm:not-sr-only' : '']">{{ site.siteName }}</span>
                 </RouterLink>
 
                 <span class="hidden h-5 w-px bg-line-strong lg:block" aria-hidden="true"></span>

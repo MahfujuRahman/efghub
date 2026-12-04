@@ -20,7 +20,7 @@
         <select
             name="{{ $id }}"
             id="{{ $id }}"
-            class="filterable w-full rounded-sm border border-line-strong bg-field px-3 py-2.5 text-sm text-heading focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
+            class="select-field filterable w-full rounded-sm border border-line-strong bg-field px-3 py-2.5 text-sm text-heading focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25"
         >
             <option value="">{{ $placeholder ?? __('All') }}</option>
             @foreach ($options as $key => $text)

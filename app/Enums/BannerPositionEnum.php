@@ -6,6 +6,7 @@ enum BannerPositionEnum: string
 {
     case Hero = 'hero';
     case Feature = 'feature';
+    case Card = 'card';
 
     /**
      * @return array<int, string>
@@ -32,6 +33,7 @@ enum BannerPositionEnum: string
         return match ($this) {
             self::Hero => 'Hero',
             self::Feature => 'Feature',
+            self::Card => 'Card',
         };
     }
 }

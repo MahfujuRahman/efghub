@@ -20,8 +20,8 @@
                 <p class="px-4 pt-5 pb-2 text-xs font-semibold tracking-wider text-faint uppercase">{{ segmentName }}</p>
                 <ul>
                     <li v-for="item in items" :key="item.label" class="border-b border-line">
-                        <RouterLink
-                            :to="item.to"
+                        <SmartLink
+                            :href="item.url"
                             :aria-current="isActive(item) ? 'page' : undefined"
                             :class="[
                                 'flex items-center justify-between border-l-2 px-4 py-3.5 text-sm focus:outline-none focus-visible:bg-chip',
@@ -30,7 +30,7 @@
                         >
                             {{ item.label }}
                             <SiteIcon name="chevron-right" size="h-4 w-4" class="text-faint" />
-                        </RouterLink>
+                        </SmartLink>
                     </li>
                 </ul>
             </nav>
@@ -65,17 +65,19 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { RouterLink, useRoute } from 'vue-router';
 import SiteIcon from './SiteIcon.vue';
-import { mainMenus, segmentLabel } from '@/route/siteNavigation.js';
+import SmartLink from './SmartLink.vue';
+import { segmentLabel } from '@/route/siteNavigation.js';
 import { useActiveSegment } from '@/composables/useActiveSegment.js';
+import { useIsActiveLink, useMenu } from '@/composables/useMenu.js';
 
 const route = useRoute();
 const activeSegment = useActiveSegment();
 const isOpen = ref(false);
 
-const items = computed(() => mainMenus[activeSegment.value] ?? []);
+// Admin → Website → Menus: "<segment> — header menu".
+const items = useMenu(() => `${activeSegment.value}_main`);
 const segmentName = computed(() => segmentLabel(activeSegment.value));
-
-const isActive = (item) => item.to.name === route.name || (route.name === 'home' && item.to.name === 'individual');
+const isActive = useIsActiveLink();
 
 watch(() => route.fullPath, () => {
     isOpen.value = false;

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 640" preserveAspectRatio="xMidYMid slice" role="img" aria-label="">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2545"/>
+      <stop offset="1" stop-color="#103a5e"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2dd4bf" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#0f766e" stop-opacity=".25"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#fff" stroke-opacity=".07"/>
+    </pattern>
+    <pattern id="win" width="20" height="26" patternUnits="userSpaceOnUse">
+      <rect x="4" y="5" width="9" height="12" rx="1.5" fill="#fff" fill-opacity=".35"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="640" fill="url(#bg)"/>
+  <rect width="1600" height="640" fill="url(#grid)"/>
+  <circle cx="1180" cy="340" r="300" fill="#2dd4bf" fill-opacity=".08"/>
+  <g>
+    <rect x="900" y="300" width="130" height="340" fill="url(#tower)" fill-opacity=".55"/>
+    <rect x="1050" y="190" width="170" height="450" fill="url(#tower)" fill-opacity=".8"/>
+    <rect x="1240" y="120" width="150" height="520" fill="url(#tower)"/>
+    <rect x="1410" y="250" width="120" height="390" fill="url(#tower)" fill-opacity=".6"/>
+    <rect x="1050" y="190" width="170" height="450" fill="url(#win)"/>
+    <rect x="1240" y="120" width="150" height="520" fill="url(#win)"/>
+    <rect x="900" y="300" width="130" height="340" fill="url(#win)" fill-opacity=".6"/>
+    <rect x="1410" y="250" width="120" height="390" fill="url(#win)" fill-opacity=".6"/>
+    <path d="M1315 120 V70" stroke="#fff" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="1315" cy="62" r="7" fill="#fff"/>
+  </g>
+  <rect x="0" y="560" width="1600" height="80" fill="#08111f" fill-opacity=".35"/>
+</svg>

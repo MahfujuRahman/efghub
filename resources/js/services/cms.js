@@ -22,6 +22,9 @@ export default {
     banners({ position, segment = null }) {
         return api.get(`${V1}/banners`, { params: segment ? { position, segment } : { position } });
     },
+    menus() {
+        return api.get(`${V1}/menus`);
+    },
     seoMeta(pageKey) {
         return api.get(`${V1}/seo-meta/${encodeURIComponent(pageKey)}`);
     },

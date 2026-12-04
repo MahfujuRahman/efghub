@@ -5,7 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
-    <title>{{ config('app.name') }} | Admin Access</title>
+    @php($branding = \App\Repositories\BrandingSettingRepository::config())
+    @if ($branding['favicon']?->url)
+        <link rel="icon" href="{{ $branding['favicon']->url }}">
+    @endif
+    <title>{{ $branding['site_name'] }} | Admin Access</title>
     @vite(['resources/css/admin.css', 'resources/js/admin.js'])
 </head>
 <body class="flex min-h-full flex-col bg-page font-sans text-body antialiased">
@@ -19,8 +23,12 @@
 <header class="border-b border-line">
     <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
         <div class="flex items-center gap-3">
-            <span class="h-6 w-1 bg-accent" aria-hidden="true"></span>
-            <span class="text-lg font-semibold tracking-tight text-heading">{{ config('app.name') }}</span>
+            @if ($branding['logo']?->url)
+                <img src="{{ $branding['logo']->url }}" alt="" class="h-9 w-auto max-w-40 object-contain">
+            @else
+                <span class="h-6 w-1 bg-accent" aria-hidden="true"></span>
+            @endif
+            <span class="text-lg font-semibold tracking-tight text-heading">{{ $branding['site_name'] }}</span>
             <span class="hidden h-5 w-px bg-line-strong sm:block" aria-hidden="true"></span>
             <span class="hidden text-sm text-muted sm:block">{{ __('Administration') }}</span>
         </div>
@@ -161,7 +169,7 @@
 {{-- Footer --}}
 <footer class="border-t border-line">
     <div class="mx-auto flex max-w-6xl flex-col gap-2 px-6 py-6 text-xs text-faint sm:flex-row sm:items-center sm:justify-between">
-        <p>&copy; {{ date('Y') }} {{ config('app.name') }}. {{ __('All rights reserved.') }}</p>
+        <p>&copy; {{ date('Y') }} {{ $branding['site_name'] }}. {{ __('All rights reserved.') }}</p>
         <p>{{ __('Unauthorised access is prohibited and may be prosecuted.') }}</p>
     </div>
 </footer>

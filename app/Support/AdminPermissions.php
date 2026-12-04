@@ -32,7 +32,7 @@ final class AdminPermissions
     ];
 
     /** Route groups every signed-in admin may open (sign-in, sign-out, own profile and security). */
-    public const OPEN_GROUPS = ['login', 'authenticate', 'logout', 'profile', 'two-factor', 'partial'];
+    public const OPEN_GROUPS = ['login', 'authenticate', 'logout', 'header', 'profile', 'two-factor', 'partial'];
 
     /**
      * What each built-in role is given by default, by resource (PROP §5). Only applied when the role is
@@ -57,7 +57,7 @@ final class AdminPermissions
         'Customers' => ['customer', 'application', 'kyc-document'],
         'Accounts' => ['account', 'account-hold'],
         'Finance' => ['deposit', 'bank-transaction', 'ledger', 'reconciliation', 'report'],
-        'Website' => ['page', 'banner', 'faq', 'seo-meta', 'contact-message', 'branding', 'general-setting'],
+        'Website' => ['home-page', 'menu-item', 'page', 'banner', 'faq', 'seo-meta', 'contact-message', 'branding', 'general-setting'],
         'Staff & security' => ['admin-user', 'role', 'audit-log', 'login-attempt'],
     ];
 

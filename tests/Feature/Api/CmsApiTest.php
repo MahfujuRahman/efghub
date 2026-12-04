@@ -3,10 +3,12 @@
 use App\Enums\BannerPositionEnum;
 use App\Enums\BannerSegmentEnum;
 use App\Enums\FaqCategoryEnum;
+use App\Enums\MenuLocationEnum;
 use App\Models\Banner;
 use App\Models\ContactMessage;
 use App\Models\Faq;
 use App\Models\Media;
+use App\Models\MenuItem;
 use App\Models\Page;
 use App\Models\SeoMeta;
 use App\Repositories\BrandingSettingRepository;
@@ -45,9 +47,9 @@ it('returns the general settings', function (): void {
         'address' => 'Street 1, 8000 City, Country',
         'office_hours' => 'Mon–Fri 09:00–17:00',
         'company_disclosure' => 'Company legal name is not a bank.',
-        'fraud_notice' => 'We will never ask for your password.',
         'social_links' => ['linkedin' => 'https://linkedin.com/x', 'x' => null, 'facebook' => null],
     ]);
+    GeneralSettingRepository::updateHome(['fraud_notice' => 'We will never ask for your password.']);
 
     $this->getJson('/api/v1/settings/general')
         ->assertOk()
@@ -61,9 +63,29 @@ it('returns the general settings', function (): void {
                 'office_hours' => 'Mon–Fri 09:00–17:00',
                 'company_disclosure' => 'Company legal name is not a bank.',
                 'fraud_notice' => 'We will never ask for your password.',
+                'help_heading' => null,
+                'products_heading' => null,
+                'services_heading' => null,
+                'fraud_heading' => null,
+                'fraud_link_label' => null,
                 'social_links' => ['linkedin' => 'https://linkedin.com/x', 'x' => null, 'facebook' => null],
             ],
         ]);
+});
+
+it('returns the active menu links grouped by location, every location present', function (): void {
+    MenuItem::factory()->create(['location' => MenuLocationEnum::IndividualHelp, 'label' => 'Second', 'url' => '/faq', 'icon' => 'question', 'sort_order' => 2]);
+    MenuItem::factory()->create(['location' => MenuLocationEnum::IndividualHelp, 'label' => 'First', 'url' => '/apply', 'icon' => 'user', 'sort_order' => 1]);
+    MenuItem::factory()->inactive()->create(['location' => MenuLocationEnum::FooterLegal, 'label' => 'Hidden']);
+
+    $response = $this->getJson('/api/v1/menus')->assertOk()->assertJsonPath('success', true);
+
+    expect(array_keys($response->json('data')))->toBe(MenuLocationEnum::getValuesForMigration())
+        ->and($response->json('data.individual_help'))->toBe([
+            ['label' => 'First', 'url' => '/apply', 'icon' => 'user'],
+            ['label' => 'Second', 'url' => '/faq', 'icon' => 'question'],
+        ])
+        ->and($response->json('data.footer_legal'))->toBe([]);
 });
 
 it('returns a published page with cleaned content', function (): void {
@@ -221,3 +243,19 @@ it('ignores array query parameters instead of failing', function (string $url): 
     '/api/v1/banners?position[]=x',
     '/api/v1/banners?segment[]=x',
 ]);
+
+it('returns the card banners of a segment and the ones for both, apart from hero and feature banners', function (): void {
+    Banner::factory()->create(['title' => 'For everyone', 'position' => BannerPositionEnum::Card, 'segment' => BannerSegmentEnum::Both, 'sort_order' => 2]);
+    Banner::factory()->create(['title' => 'For companies only', 'position' => BannerPositionEnum::Card, 'segment' => BannerSegmentEnum::Corporate, 'sort_order' => 1]);
+    Banner::factory()->create(['title' => 'A hero', 'position' => BannerPositionEnum::Hero]);
+
+    $this->getJson('/api/v1/banners?position=card&segment=individual')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.title', 'For everyone');
+
+    $this->getJson('/api/v1/banners?position=card&segment=corporate')
+        ->assertOk()
+        ->assertJsonPath('data.0.title', 'For companies only')
+        ->assertJsonPath('data.1.title', 'For everyone');
+});

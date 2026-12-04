@@ -76,7 +76,7 @@ class SeoMetaDataTable extends DataTable
             Column::make('page_key')->title(__('Page key')),
             Column::make('meta_title')->title(__('Title')),
             Column::make('updated_at')->title(__('Updated')),
-            Column::computed('action')->title(__('Action'))->exportable(false)->printable(false)->width(120)->searchable(false)->orderable(false)->addClass('text-center'),
+            Column::computed('action')->title(__('Action'))->exportable(false)->printable(false)->searchable(false)->orderable(false)->addClass('text-center'),
         ];
     }
 

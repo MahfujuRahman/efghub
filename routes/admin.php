@@ -4,8 +4,11 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\Cms\BannerController;
 use App\Http\Controllers\Admin\Cms\ContactMessageController;
 use App\Http\Controllers\Admin\Cms\FaqController;
+use App\Http\Controllers\Admin\Cms\HomePageController;
+use App\Http\Controllers\Admin\Cms\MenuItemController;
 use App\Http\Controllers\Admin\Cms\PageController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\HeaderController;
 use App\Http\Controllers\Admin\SeoMetaController;
 use App\Http\Controllers\Admin\Settings\BrandingController;
 use App\Http\Controllers\Admin\Settings\GeneralSettingController;
@@ -28,8 +31,28 @@ Route::middleware(['auth:admin', 'admin', RecordAdminAudit::class])->group(funct
             Route::get('/', 'index')->name('dashboard')->middleware('permission:dashboard.view');
         });
 
-        // Website content (Phase 03) — pages, FAQs, banners, SEO meta and contact messages.
+        Route::controller(HeaderController::class)->prefix('header')->group(function () {
+            Route::get('/alerts', 'alerts')->name('header.alerts');
+            Route::get('/search', 'search')->name('header.search');
+        });
+
+        // Website content (Phase 03) — home page, menus, pages, FAQs, banners, SEO meta and contact messages.
         Route::prefix('cms')->group(function () {
+            Route::controller(HomePageController::class)->prefix('home-page')->group(function () {
+                Route::get('/', 'index')->name('home-page.index')->middleware('permission:home-page.view');
+                Route::post('/', 'update')->name('home-page.update')->middleware('permission:home-page.update');
+            });
+
+            Route::controller(MenuItemController::class)->prefix('menu')->group(function () {
+                Route::get('/list', 'index')->name('menu-item.index')->middleware('permission:menu-item.view');
+                Route::get('/create', 'create')->name('menu-item.create')->middleware('permission:menu-item.create');
+                Route::post('/store', 'store')->name('menu-item.store')->middleware('permission:menu-item.create');
+                Route::get('/edit/{id}', 'edit')->name('menu-item.edit')->middleware('permission:menu-item.update');
+                Route::post('/update/{id}', 'update')->name('menu-item.update')->middleware('permission:menu-item.update');
+                Route::post('/status/update/{id}', 'statusUpdate')->name('menu-item.status.update')->middleware('permission:menu-item.update');
+                Route::delete('/delete/{id}', 'destroy')->name('menu-item.delete')->middleware('permission:menu-item.destroy');
+            });
+
             Route::controller(PageController::class)->prefix('page')->group(function () {
                 Route::get('/list', 'index')->name('page.index')->middleware('permission:page.view');
                 Route::get('/create', 'create')->name('page.create')->middleware('permission:page.create');

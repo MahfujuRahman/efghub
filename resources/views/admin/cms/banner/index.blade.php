@@ -24,7 +24,7 @@
         <div class="overflow-hidden rounded-sm border border-line bg-card">
             <div class="border-b border-line px-5 py-4">
                 <h2 class="text-sm font-semibold text-heading">{{ __('Banners') }}</h2>
-                <p class="mt-0.5 text-xs text-muted">{{ __('Hero cards and feature rows on the home and segment pages') }}</p>
+                <p class="mt-0.5 text-xs text-muted">{{ __('Hero cards, feature rows and product columns on the home and segment pages') }}</p>
             </div>
             <div class="p-4 sm:p-5">
                 <div class="dt-dark">

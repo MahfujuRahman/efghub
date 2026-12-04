@@ -80,7 +80,7 @@ class FaqDataTable extends DataTable
             Column::make('category')->title(__('Category')),
             Column::make('sort_order')->title(__('Order'))->searchable(false),
             Column::computed('status')->title(__('Status'))->searchable(false)->orderable(false),
-            Column::computed('action')->title(__('Action'))->exportable(false)->printable(false)->width(120)->searchable(false)->orderable(false)->addClass('text-center'),
+            Column::computed('action')->title(__('Action'))->exportable(false)->printable(false)->searchable(false)->orderable(false)->addClass('text-center'),
         ];
     }
 

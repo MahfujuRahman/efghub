@@ -19,6 +19,7 @@
                 :banner="banner"
                 :reversed="index % 2 === 1"
                 :shaded="index % 2 === 0"
+                :fallback-image="index % 2 === 0 ? '/images/feature-a.svg' : '/images/feature-b.svg'"
             />
         </template>
     </div>

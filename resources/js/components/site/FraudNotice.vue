@@ -5,7 +5,7 @@
                 <div class="flex items-start gap-4">
                     <SiteIcon name="warning" size="h-7 w-7" class="shrink-0 text-warning" />
                     <div>
-                        <h2 id="fraud-notice-heading" class="text-lg font-light text-heading sm:text-xl">Be aware of fraud</h2>
+                        <h2 id="fraud-notice-heading" class="text-lg font-light text-heading sm:text-xl">{{ heading }}</h2>
                         <p v-if="notice" class="mt-2 max-w-2xl whitespace-pre-line text-sm leading-relaxed text-muted">{{ notice }}</p>
                     </div>
                 </div>
@@ -14,7 +14,7 @@
                     :to="{ name: 'security' }"
                     class="inline-flex items-center gap-2 text-sm font-semibold text-heading hover:text-accent hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 >
-                    How to protect yourself
+                    {{ linkLabel }}
                     <SiteIcon name="chevron-right" size="h-4 w-4" />
                 </RouterLink>
             </div>
@@ -28,7 +28,9 @@ import { RouterLink } from 'vue-router';
 import { useSiteStore } from '../../stores/siteStore.js';
 import SiteIcon from './SiteIcon.vue';
 
-// The advice text is edited in Admin → Settings → General (fraud_notice).
+// Heading, advice text and link text are edited in Admin → Settings → General.
 const site = useSiteStore();
 const notice = computed(() => site.settings?.fraud_notice || '');
+const heading = computed(() => site.settings?.fraud_heading || 'Be aware of fraud');
+const linkLabel = computed(() => site.settings?.fraud_link_label || 'How to protect yourself');
 </script>

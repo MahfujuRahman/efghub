@@ -29,7 +29,19 @@ Public contact and company details for the header, footer and contact page.
   "office_hours": "Mon–Fri 09:00–17:00",
   "company_disclosure": "Company legal name … is not a bank …",
   "fraud_notice": "We will never ask for your password, PIN or one-time code … (plain text, may contain line breaks)",
+  "help_heading": null, "products_heading": null, "services_heading": null, "fraud_heading": null, "fraud_link_label": null,
   "social_links": { "linkedin": "https://…", "x": null, "facebook": null }
+}
+```
+
+## GET `/api/v1/menus`
+Active website links (Admin → Website → Menus), grouped by location and ordered by `sort_order`. Every location key is always present (an empty list hides that menu). `url` is a site path (`/faq`) or an `https:`, `mailto:` or `tel:` link; `icon` is set only on the help tiles.
+Locations: `individual_main` · `corporate_main` (header menu, also the home "Services for every client" columns) · `individual_help` · `corporate_help` ("How can we help?" tiles) · `footer_help` · `footer_individual` · `footer_corporate` · `footer_company` · `footer_legal`.
+```json
+{
+  "individual_main": [ { "label": "Overview", "url": "/individual", "icon": null } ],
+  "individual_help": [ { "label": "Open an account", "url": "/apply", "icon": "user" } ],
+  "footer_legal": [ { "label": "Privacy policy", "url": "/privacy", "icon": null } ]
 }
 ```
 
@@ -48,7 +60,7 @@ Active FAQs ordered by `sort_order`. `category` (optional): `individual` · `cor
 
 ## GET `/api/v1/banners?position=&segment=`
 Active banners inside their start/end dates, ordered by `sort_order`.
-`position`: `hero` · `feature`. `segment` (optional): `individual` · `corporate` — returns banners for that segment **and** `both`.
+`position`: `hero` · `feature` · `card` (the text columns of "Advice and products"). `segment` (optional): `individual` · `corporate` — returns banners for that segment **and** `both`.
 ```json
 [
   {
