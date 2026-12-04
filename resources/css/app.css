@@ -1,9 +1,296 @@
 @import 'tailwindcss';
 
+/* Class-based dark mode for the admin: `.dark` on <html> (public/assets/admin/js/admin-theme.js). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../js/**/*.vue';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* ============================================================
+   Theme tokens (social-cart-app pattern). Build every screen —
+   Vue SPA and Blade admin — with the semantic utilities below
+   (bg-page, bg-card, bg-field, text-heading, text-body,
+   text-muted, border-line, bg-accent, …). Never hard-code a
+   brand colour in a component: change it here, once.
+
+   PLACEHOLDER brand colours until the client confirms its
+   identity (decision D1). Deliberately not red (no UBS look).
+   ============================================================ */
+:root {
+    color-scheme: light;
+
+    /* surfaces */
+    --bk-page: #ffffff;
+    --bk-section: #f5f5f2;
+    --bk-sidebar: #ffffff;
+    --bk-card: #ffffff;
+    --bk-field: #ffffff;
+    --bk-chip: rgba(11, 37, 69, .05);
+    --bk-chip-hover: rgba(11, 37, 69, .09);
+    --bk-hover: rgba(11, 37, 69, .04);
+
+    /* lines */
+    --bk-line: #e4e4df;
+    --bk-line-strong: #c9c9c2;
+
+    /* text */
+    --bk-heading: #0b2545;
+    --bk-body: #1f2933;
+    --bk-muted: #52606d;
+    --bk-faint: #7b8794;
+
+    /* brand (placeholder, D1) */
+    --bk-brand: #0b2545;
+    --bk-accent: #0f766e;
+    --bk-accent-hover: #0d5f59;
+    --bk-on-accent: #ffffff;
+
+    /* status */
+    --bk-success: #15803d;
+    --bk-warning: #b45309;
+    --bk-danger: #b91c1c;
+    --bk-info: #1d4ed8;
+}
+
+@theme inline {
+    --color-page: var(--bk-page);
+    --color-section: var(--bk-section);
+    --color-sidebar: var(--bk-sidebar);
+    --color-card: var(--bk-card);
+    --color-field: var(--bk-field);
+    --color-chip: var(--bk-chip);
+    --color-chip-hover: var(--bk-chip-hover);
+    --color-hover: var(--bk-hover);
+    --color-line: var(--bk-line);
+    --color-line-strong: var(--bk-line-strong);
+    --color-heading: var(--bk-heading);
+    --color-body: var(--bk-body);
+    --color-muted: var(--bk-muted);
+    --color-faint: var(--bk-faint);
+    --color-brand: var(--bk-brand);
+    --color-accent: var(--bk-accent);
+    --color-accent-hover: var(--bk-accent-hover);
+    --color-on-accent: var(--bk-on-accent);
+    --color-success: var(--bk-success);
+    --color-warning: var(--bk-warning);
+    --color-danger: var(--bk-danger);
+    --color-info: var(--bk-info);
+}
+
+body {
+    background-color: var(--bk-page);
+    color: var(--bk-body);
+}
+
+[x-cloak],
+[v-cloak] {
+    display: none !important;
+}
+
+/* ============================================================
+   Admin shell — dark navy sidebar, elevated cards, nav styling.
+   Used by the Blade admin only; the public SPA never loads this
+   file's admin rules because it does not render #admin-sidebar.
+   ============================================================ */
+:root {
+    --bk-sidebar-dark: #0a2140;
+    --bk-sidebar-text: #9db2cd;
+    --bk-sidebar-faint: #5f7897;
+    --bk-sidebar-hover: rgba(255, 255, 255, .06);
+    --bk-sidebar-active: rgba(255, 255, 255, .10);
+    --bk-sidebar-line: rgba(255, 255, 255, .09);
+}
+
+/* ── Dark theme (admin only: the public site never gets `.dark`) ── */
+.dark {
+    color-scheme: dark;
+
+    --bk-page: #0b1423;
+    --bk-section: #0b1423;
+    --bk-sidebar: #0d192b;
+    --bk-card: #111d31;
+    --bk-field: #0d192b;
+    --bk-chip: rgba(255, 255, 255, .06);
+    --bk-chip-hover: rgba(255, 255, 255, .10);
+    --bk-hover: rgba(255, 255, 255, .05);
+
+    --bk-line: #1f2d45;
+    --bk-line-strong: #2d3e5c;
+
+    --bk-heading: #f1f5f9;
+    --bk-body: #cbd5e1;
+    --bk-muted: #94a3b8;
+    --bk-faint: #6b7e96;
+
+    --bk-brand: #e2e8f0;
+    --bk-accent: #2dd4bf;
+    --bk-accent-hover: #5eead4;
+    --bk-on-accent: #05211e;
+
+    --bk-success: #4ade80;
+    --bk-warning: #fbbf24;
+    --bk-danger: #f87171;
+    --bk-info: #60a5fa;
+
+    --bk-sidebar-dark: #08111f;
+}
+.dark #admin-main main .bg-card { box-shadow: none; }
+
+/* Every content card/panel lifts off the grey page with a soft, consistent
+   radius (the sticky header keeps its square full-width look). */
+#admin-main main .bg-card {
+    border-radius: .5rem;
+    box-shadow: 0 1px 2px rgba(11, 37, 69, .04), 0 1px 3px rgba(11, 37, 69, .05);
+}
+
+/* ── Sidebar (dark) ── */
+#admin-sidebar {
+    background: var(--bk-sidebar-dark);
+    border-color: var(--bk-sidebar-line);
+}
+#admin-sidebar .sb-brand-name { color: #fff; }
+#admin-sidebar .sb-brand-sub { color: var(--bk-sidebar-faint); }
+#admin-sidebar .sb-divider { border-color: var(--bk-sidebar-line); }
+
+.sb-eyebrow {
+    padding: 0 .75rem;
+    margin: 1.25rem 0 .375rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .6875rem;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--bk-sidebar-faint);
+}
+.sb-eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--bk-sidebar-line); }
+
+.sb-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: .3rem .5rem;
+    border-radius: .5rem;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--bk-sidebar-text);
+    transition: background-color .15s, color .15s;
+}
+.sb-link:hover { background: var(--bk-sidebar-hover); color: #fff; }
+.sb-link.is-active { background: var(--bk-sidebar-active); color: #fff; }
+.sb-link.is-active::before {
+    content: "";
+    position: absolute;
+    left: -.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 1.25rem;
+    border-radius: 0 3px 3px 0;
+    background: var(--bk-accent);
+}
+.sb-link:focus-visible,
+.sb-sublink:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--bk-accent) 60%, transparent);
+}
+.sb-chevron { margin-left: auto; color: var(--bk-sidebar-faint); transition: transform .2s, color .2s; }
+.sb-link:hover .sb-chevron,
+.sb-link.is-active .sb-chevron { color: var(--bk-accent); }
+.sb-chevron.is-open { transform: rotate(90deg); }
+
+.sb-submenu { margin: .125rem 0 .25rem; padding-left: 1.75rem; }
+.sb-submenu-inner { border-left: 1px solid var(--bk-sidebar-line); padding-left: .5rem; }
+.sb-sublink {
+    display: block;
+    padding: .375rem .75rem;
+    border-radius: .375rem;
+    font-size: .8125rem;
+    color: var(--bk-sidebar-text);
+    transition: background-color .15s, color .15s;
+}
+.sb-sublink:hover { background: var(--bk-sidebar-hover); color: #fff; }
+.sb-sublink > span { display: inline-block; }
+.sb-sublink.is-active { color: #fff; font-weight: 600; background: var(--bk-sidebar-hover); }
+
+/* ── Sidebar motion: icon tile grows, labels slide right (kept off for reduced motion) ── */
+.sb-icon { transition: transform .2s, background-color .2s, box-shadow .2s; }
+.sb-text, .sb-sublink > span { transition: transform .2s ease-out; }
+@media (prefers-reduced-motion: no-preference) {
+    .sb-link:hover .sb-icon { transform: scale(1.1); }
+    .sb-link:hover .sb-text,
+    .sb-sublink:hover > span { transform: translateX(.25rem); }
+}
+#admin-sidebar .sb-brand-mark { box-shadow: 0 0 25px color-mix(in srgb, var(--bk-accent) 35%, transparent); }
+
+/* ── Sidebar user block ── */
+.sb-user { border-color: var(--bk-sidebar-line); }
+.sb-user-name { color: #fff; }
+.sb-user-role { color: var(--bk-sidebar-faint); }
+.sb-user-signout {
+    color: var(--bk-sidebar-text);
+    transition: background-color .15s, color .15s;
+}
+.sb-user-signout:hover { background: var(--bk-sidebar-hover); color: #fff; }
+
+/* ── Collapsible sidebar (desktop icon rail; hovering the rail opens it over the page) ── */
+@media (min-width: 1024px) {
+    #admin-main { transition: padding-left .25s; }
+    #admin-sidebar { transition: width .2s, transform .2s; }
+    html.sidebar-collapsed #admin-main { padding-left: 5rem; }
+    html.sidebar-collapsed #admin-sidebar:not(:hover) { width: 5rem; }
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-label,
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-text,
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-chevron,
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-submenu { display: none; }
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-eyebrow { height: 0; margin: .75rem 0 0; padding: 0; overflow: hidden; visibility: hidden; }
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-link,
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-brand,
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-user { justify-content: center; padding-left: 0; padding-right: 0; }
+    html.sidebar-collapsed #admin-sidebar:not(:hover) .sb-link::before { left: 0; }
+    html.sidebar-collapsed #admin-sidebar:hover { box-shadow: 0 0 40px rgba(0, 0, 0, .35); }
+    html.sidebar-collapsed .sb-toggle-icon { transform: rotate(180deg); }
+}
+
+/* ── Selects (form + filter): custom chevron with breathing room ── */
+.select-field {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.5rem;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%237b8794' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 8l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right .75rem center;
+    background-size: 1.125rem;
+}
+
+/* ── iziToast: follow the theme font ─────────────────────── */
+.iziToast {
+    font-family: var(--font-sans);
+}
+
+/* ── SweetAlert2: colours from the tokens ─────────────────── */
+.swal2-container .swal2-popup {
+    background: var(--bk-card);
+    color: var(--bk-body);
+    border: 1px solid var(--bk-line);
+    border-radius: .25rem;
+    font-family: var(--font-sans);
+}
+.swal2-popup .swal2-title {
+    color: var(--bk-heading);
+}
+.swal2-popup .swal2-html-container {
+    color: var(--bk-muted);
+}
+.swal2-popup .swal2-confirm {
+    background-color: var(--bk-accent);
 }

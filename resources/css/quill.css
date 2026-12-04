@@ -1,0 +1,67 @@
+/* ============================================================
+   Quill editor (x-form.textarea :quill="true") — follows the
+   --bk-* theme tokens. Scoped to .quill-wrapper so it wins
+   over quill.snow.css whatever order the two load in.
+   ============================================================ */
+
+.quill-wrapper .ql-toolbar.ql-snow,
+.quill-wrapper .ql-container.ql-snow { border-color: var(--bk-line); }
+
+.quill-wrapper .ql-toolbar.ql-snow {
+    background: var(--bk-field);
+    border-radius: .5rem .5rem 0 0;
+}
+.quill-wrapper .ql-container.ql-snow {
+    background: var(--bk-card);
+    color: var(--bk-heading);
+    border-radius: 0 0 .5rem .5rem;
+    font-family: inherit;
+    font-size: .9375rem;
+}
+
+/* Icons and pickers */
+.quill-wrapper .ql-snow .ql-stroke { stroke: var(--bk-muted); }
+.quill-wrapper .ql-snow .ql-fill { fill: var(--bk-muted); }
+.quill-wrapper .ql-snow .ql-picker { color: var(--bk-muted); }
+.quill-wrapper .ql-snow button:hover .ql-stroke,
+.quill-wrapper .ql-snow button.ql-active .ql-stroke,
+.quill-wrapper .ql-snow .ql-picker-label:hover .ql-stroke,
+.quill-wrapper .ql-snow .ql-picker-label.ql-active .ql-stroke { stroke: var(--bk-heading); }
+.quill-wrapper .ql-snow button:hover .ql-fill,
+.quill-wrapper .ql-snow button.ql-active .ql-fill,
+.quill-wrapper .ql-snow .ql-picker-label:hover .ql-fill,
+.quill-wrapper .ql-snow .ql-picker-label.ql-active .ql-fill { fill: var(--bk-heading); }
+.quill-wrapper .ql-snow .ql-picker-label:hover,
+.quill-wrapper .ql-snow .ql-picker-label.ql-active,
+.quill-wrapper .ql-snow .ql-picker-item:hover,
+.quill-wrapper .ql-snow .ql-picker-item.ql-selected { color: var(--bk-heading); }
+.quill-wrapper .ql-snow button.ql-active { background: var(--bk-line); border-radius: .25rem; }
+
+.quill-wrapper .ql-snow .ql-picker-options,
+.quill-wrapper .ql-snow .ql-tooltip {
+    background: var(--bk-card);
+    border-color: var(--bk-line);
+    color: var(--bk-heading);
+    box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+    border-radius: .5rem;
+}
+.quill-wrapper .ql-snow.ql-toolbar .ql-picker.ql-expanded .ql-picker-label { border-color: var(--bk-line); }
+.quill-wrapper .ql-snow .ql-tooltip input[type=text] {
+    background: var(--bk-field);
+    border-color: var(--bk-line);
+    color: var(--bk-heading);
+    border-radius: .375rem;
+}
+.quill-wrapper .ql-snow .ql-tooltip a.ql-action,
+.quill-wrapper .ql-snow .ql-tooltip a.ql-remove,
+.quill-wrapper .ql-snow .ql-tooltip a.ql-preview { color: var(--bk-heading); }
+
+/* Writing area */
+.quill-wrapper .ql-editor.ql-blank::before { color: var(--bk-muted); font-style: normal; }
+.quill-wrapper .ql-snow .ql-editor a { color: var(--bk-brand); }
+.quill-wrapper .ql-snow .ql-editor blockquote { border-left-color: var(--bk-line); color: var(--bk-muted); }
+.quill-wrapper .ql-snow .ql-editor h2 { font-size: 1.35em; font-weight: 700; }
+.quill-wrapper .ql-snow .ql-editor h3 { font-size: 1.12em; font-weight: 700; }
+
+/* Roomy writing area, so a page never feels cramped. */
+.quill-wrapper .ql-editor { min-height: 22rem; font-size: .9375rem; line-height: 1.7; }

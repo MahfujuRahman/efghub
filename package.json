@@ -8,6 +8,7 @@
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
+        "@vitejs/plugin-vue": "^6.1.1",
         "concurrently": "^10.0.3",
         "laravel-vite-plugin": "^3.1",
         "tailwindcss": "^4.0.0",
@@ -15,5 +16,17 @@
     },
     "optionalDependencies": {
         "@laravel/multiplex": "^0.4.1"
+    },
+    "dependencies": {
+        "@fortawesome/fontawesome-free": "^6.7.2",
+        "axios": "^1.21.1",
+        "datatables.net-dt": "^2.3.8",
+        "izitoast": "^1.4.0",
+        "jquery": "^4.1.0",
+        "pinia": "^3.0.4",
+        "sweetalert2": "^11.26.26",
+        "vue": "^3.5.46",
+        "vue-router": "^4.6.5",
+        "ziggy-js": "^2.7.0"
     }
 }
