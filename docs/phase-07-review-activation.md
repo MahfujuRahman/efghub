@@ -1,6 +1,6 @@
 # Phase 07 — Application review & account activation
 
-**Status:** Not started · **Milestone:** M3 · **Depends on:** Phase 06
+**Status:** Not started · **Milestone:** M3 · **Depends on:** Phase 04
 
 ## Goal
 
@@ -21,6 +21,11 @@ SPEC §6, §8, §13.C · MOU §4.4, §4.7 · PROP §3.E
 - [ ] Internal review notes (never shown to customer)
 - [ ] Full review history on the application
 - [ ] Review-time indicator vs 2–3 business-day target (service target only)
+
+### Customer follow-up (moved here from Phases 05 and 06)
+- [ ] Customer sees "More information required" with the staff message and which documents to replace
+- [ ] Customer replaces documents / corrects requested fields and resubmits (status Resubmitted)
+- [ ] Otherwise the submitted application stays read-only for the customer
 
 ### Decision
 - [ ] Approve / Decline / Put on hold — reason required
@@ -48,3 +53,4 @@ Financial features.
 | Date | Note |
 |---|---|
 | 2026-12-02 | Phase file created. |
+| 2026-12-05 | Depends on Phase 04 now (applications, KYC and signature are submitted there). Took over the customer's "More information required" → replace / resubmit loop from the former Phases 05 and 06. |

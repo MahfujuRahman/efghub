@@ -222,7 +222,7 @@ The project overview states that the admin panel is **not Vue**. Typical page st
 2. **`spatie/laravel-permission` with `->middleware('permission:x.y')` on every admin route** → Phase 02.
 3. **Immutable `AuditLog` model + `AuditLogRepository::record()` + `RecordAdminAudit` middleware** with secret masking and before/after values → Phase 02.
 4. **The coin-ledger write pattern** (one writer, `DB::transaction`, `lockForUpdate`, idempotency key re-checked under the lock, unique constraint, immutable rows, linked reversals, acting admin) → extend to double-entry journals in Phase 08.
-5. **`encrypted:array` casts + masking helpers** for ID numbers and bank details → Phase 06.
+5. **`encrypted:array` casts + masking helpers** for ID numbers and bank details → Phase 04 (KYC).
 6. **Blade component library** (`x-form.*`, `x-detail.*`, `x-breadcrumb`, `x-filter-panel`) and semantic Tailwind theme tokens → admin portal.
 7. **Yajra DataTable classes** with partial-rendered action/status cells → admin lists.
 8. **`ApiController` envelope** (only if we build an API).

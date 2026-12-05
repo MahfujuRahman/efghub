@@ -47,16 +47,16 @@ One responsive website, installable as a PWA, with four parts that share one Lar
 
 ## Phase tracker
 
-Status values: `Not started` · `In progress` · `Done` · `Blocked`
+Status values: `Not started` · `In progress` · `Done` · `Blocked` · `Merged` (tasks moved to other phases; number kept)
 
 | # | Phase | Milestone | Status | Completed |
 |---|---|---|---|---|
 | 01 | [Discovery, architecture & database design](phase-01-discovery-architecture.md) | M1 | Not started | — |
 | 02 | [Foundation: auth guards, roles, audit log](phase-02-foundation.md) | M2 | Done | 2026-12-03 |
 | 03 | [Public website & PWA](phase-03-public-website-pwa.md) | M2 | Done | 2026-12-04 |
-| 04 | [Customer registration & login](phase-04-customer-auth.md) | M2 | Not started | — |
-| 05 | [Account applications (individual & corporate)](phase-05-account-applications.md) | M2 | Not started | — |
-| 06 | [KYC documents, selfie & e-signature](phase-06-kyc-esignature.md) | M2 | Not started | — |
+| 04 | [Online account opening: registration, application, KYC & e-signature](phase-04-account-opening.md) | M2 | Done | 2026-12-05 |
+| 05 | [Passkeys & active sessions](phase-05-passkeys-sessions.md) | M2 | Not started | — |
+| 06 | [KYC documents, selfie & e-signature](phase-06-kyc-esignature.md) — merged into 04 and 07 | M2 | Merged | 2026-12-05 |
 | 07 | [Application review & account activation](phase-07-review-activation.md) | M3 | Not started | — |
 | 08 | [Financial ledger & accounts](phase-08-ledger.md) | M3 | Not started | — |
 | 09 | [Deposits & reconciliation](phase-09-deposits-reconciliation.md) | M3 | Not started | — |
@@ -70,7 +70,7 @@ Status values: `Not started` · `In progress` · `Done` · `Blocked`
 | Milestone | Phases | Content |
 |---|---|---|
 | M1 — Discovery and design | 01 | Requirements, architecture, wireframes, database design |
-| M2 — Website and customer portal | 02–06 | Website, PWA, registration/login, applications, KYC, signature |
+| M2 — Website and customer portal | 02–06 | Website, PWA, account opening (registration, application, KYC, signature, submit), passkeys and sessions |
 | M3 — Admin and financial backend | 07–11 | Admin portal, account management, deposits, ledger, reconciliation, reports, audit logs |
 | M4 — Testing and handover | 12–13 | Functional and security testing, UAT, deployment, handover |
 
@@ -100,20 +100,20 @@ Each must be answered before the phase that depends on it starts.
 | D1 | Client brand name, logo, colours and production domain (not UBS) | Phase 03 | Client / EFG | Open |
 | D2a | Admin portal frontend | Phase 01 | Developer | **Decided 2026-12-02:** Blade + Tailwind 4 + Yajra DataTables, following the `social-cart-app` component style (see [audit](reference/social-cart-app-audit.md)) |
 | D2b | Public website + customer portal / PWA frontend | Phase 01 | Developer | **Decided 2026-12-02:** Vue 3.5 SPA (vue-router, Pinia, axios, Tailwind 4) inside this Laravel app, talking to a `/api/v1` JSON API with Sanctum cookie auth. Same code and component patterns as `social-cart-app` |
-| D3 | Packages to add (dependencies need approval) | Phase 01 | Developer + client approval | **Installed 2026-12-03** — see [dependencies.md](dependencies.md). Still to choose: passkey library (Phase 04), PWA tooling (Phase 03) |
+| D3 | Packages to add (dependencies need approval) | Phase 01 | Developer + client approval | **Installed 2026-12-03** — see [dependencies.md](dependencies.md). Still to choose: passkey library (Phase 05), PWA tooling (Phase 03) |
 | D4 | Money storage format (DECIMAL columns with fixed scale, or integer minor units) | Phase 01 | Developer | Open |
 | D5 | Chart of accounts and accounting treatment | Phase 08 | Client's finance advisers | Open |
 | D6 | Supported currencies | Phase 08 | Client | Open |
 | D7 | Second-person approval (maker–checker) for deposits, adjustments and reversals — recommended | Phase 09 | Client | Open |
 | D8 | Bank statement CSV format for import (or manual entry only) | Phase 09 | Client / bank | Open |
-| D9 | Exact individual and corporate application fields and required documents | Phase 05 | Client's compliance advisers | Open |
-| D10 | Agreement text(s) to be e-signed, with version numbers | Phase 06 | Client | Open |
-| D11 | Account number / customer ID / payment reference formats | Phase 01 | Developer + client | Open |
+| D9 | Exact individual and corporate application fields and required documents | Phase 04 | Client's compliance advisers | Open |
+| D10 | Agreement text(s) to be e-signed, with version numbers | Phase 04 | Client | Open |
+| D11 | Account number / customer ID / payment reference formats | Phase 04 (customer ID, application reference), Phase 07 (account number, payment reference) | Developer + client | Open |
 | D12 | SMTP / email provider | Phase 04 | Client | Open |
 | D13 | VPS, repository and hosting accounts under client ownership | Phase 13 | Client / EFG | Open |
 | D14 | Written confirmation of price and timeline for the expanded scope (SPEC §19, §20.10) | Before Phase 02 | Developer + client | Open |
 | D15 | Website audience segments | Phase 03 | Client | **Decided 2026-12-03:** two segments, **Individual** and **Corporate**, matching the two account products. No Wealth segment |
-| D16 | Pre-check questions for corporate and individual applicants (country, legal form, ownership, register entry) and which answers stop the application | Phase 05 | Client's compliance advisers | Open |
+| D16 | Pre-check questions for corporate and individual applicants (country, legal form, ownership, register entry) and which answers stop the application | Phase 04 | Client's compliance advisers | Open |
 
 ## Conflicts between the documents
 

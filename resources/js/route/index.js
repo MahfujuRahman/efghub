@@ -8,18 +8,23 @@ import CmsPageView from '../views/site/CmsPageView.vue';
 import FaqView from '../views/site/FaqView.vue';
 import ContactView from '../views/site/ContactView.vue';
 import ApplyView from '../views/site/ApplyView.vue';
-import LoginPlaceholderView from '../views/site/LoginPlaceholderView.vue';
+import PrecheckView from '../views/application/PrecheckView.vue';
+import SignUpView from '../views/auth/SignUpView.vue';
+import LoginView from '../views/auth/LoginView.vue';
+import ForgotPasswordView from '../views/auth/ForgotPasswordView.vue';
+import AccountView from '../views/account/AccountView.vue';
 import NotFound from '../views/errors/NotFound.vue';
 
 /**
  * Route meta flags:
- * - layout: 'Site' wraps the page in SiteLayout (default: a plain div)
  * - segment: 'individual' | 'corporate' | null (shared page: keeps the last segment's menu)
  * - pageKey: key for GET /api/v1/seo-meta/{pageKey}
  * - slug: CMS page slug for CmsPageView (GET /api/v1/pages/{slug})
  * - title: page title in the browser tab and the breadcrumb
  * - requiresAuth: only for a signed-in customer (redirects to /login)
- * - guest: only for signed-out visitors (redirects to /)
+ * - guest: only for signed-out visitors (redirects to /account)
+ * - layout: 'Site' (website menus), 'Secure' (plain frame for login, account opening and the customer area), null: a plain div
+ * - frameLabel: the label next to the logo in the Secure frame
  */
 const sitePage = (path, name, component, meta) => ({
     path,
@@ -59,8 +64,32 @@ const routes = [
     sitePage('/privacy', 'privacy', CmsPageView, { slug: 'privacy', title: 'Privacy policy' }),
     sitePage('/terms', 'terms', CmsPageView, { slug: 'terms', title: 'Terms and conditions' }),
     sitePage('/install', 'install', CmsPageView, { slug: 'install-app', title: 'Install the app' }),
-    sitePage('/apply', 'apply', ApplyView, { title: 'Open an account' }),
-    sitePage('/login', 'login', LoginPlaceholderView, { title: 'Login' }),
+    sitePage('/apply', 'apply', ApplyView, { layout: 'Secure', frameLabel: 'Account opening', title: 'Open an account' }),
+    sitePage('/apply/:type(individual|corporate)', 'apply-type', PrecheckView, { layout: 'Secure', frameLabel: 'Account opening', pageKey: 'apply', title: 'Open an account' }),
+    sitePage('/apply/:type(individual|corporate)/account', 'apply-account', SignUpView, {
+        layout: 'Secure',
+        frameLabel: 'Account opening',
+        pageKey: 'apply',
+        title: 'Create your login',
+        guest: true,
+    }),
+    sitePage('/login', 'login', LoginView, { layout: 'Secure', frameLabel: 'Login', title: 'Login', guest: true }),
+    sitePage('/forgot-password', 'forgot-password', ForgotPasswordView, {
+        layout: 'Secure',
+        frameLabel: 'Login',
+        pageKey: 'login',
+        title: 'Reset your password',
+        guest: true,
+    }),
+    sitePage('/account', 'account', AccountView, { layout: 'Secure', frameLabel: 'Customer area', pageKey: null, title: 'My account', requiresAuth: true }),
+    {
+        // The application shell has its own header (no site layout).
+        path: '/application/:step?',
+        name: 'application',
+        // Loaded on demand: the application steps carry the jQuery UI date picker.
+        component: () => import('../views/application/ApplicationView.vue'),
+        meta: { layout: null, segment: null, pageKey: null, title: 'Your application', requiresAuth: true },
+    },
     sitePage('/:pathMatch(.*)*', 'not-found', NotFound, { pageKey: null, title: 'Page not found' }),
 ];
 

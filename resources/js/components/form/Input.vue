@@ -16,6 +16,8 @@
                 :readonly="readonly"
                 :required="req"
                 :autocomplete="autocomplete"
+                :inputmode="inputmode"
+                :maxlength="maxlength"
                 :aria-invalid="hasError ? 'true' : 'false'"
                 :aria-describedby="hasError ? errorId : undefined"
                 :class="inputClass"
@@ -45,6 +47,8 @@ const props = defineProps({
     disabled: { type: Boolean, default: false },
     readonly: { type: Boolean, default: false },
     autocomplete: { type: String, default: null },
+    inputmode: { type: String, default: null },
+    maxlength: { type: [String, Number], default: null },
 });
 
 defineEmits(['update:modelValue', 'customBlur']);
@@ -85,9 +89,14 @@ const inputClass = computed(() => [
         : 'border-line-strong focus:border-accent focus:ring-accent/30',
 ]);
 
+/** A field key ("full_name") becomes "Full Name"; a written label ("Date of birth") stays as it is. */
 const toTitleCase = (text) => {
     if (!text) {
         return '';
+    }
+
+    if (text.includes(' ')) {
+        return text;
     }
 
     return text

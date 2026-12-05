@@ -19,7 +19,7 @@ it('seeds placeholder content for every page the website reads, and can run twic
     $this->seed(CmsSeeder::class);
 
     expect(Page::query()->pluck('slug')->sort()->values()->all())->toBe([
-        'about', 'corporate-open-account', 'corporate-services', 'individual-open-account',
+        'about', 'account-agreement', 'corporate-open-account', 'corporate-services', 'individual-open-account',
         'individual-services', 'install-app', 'privacy', 'security', 'terms',
     ]);
     expect(Page::query()->get())->each(fn ($page) => $page->content->toContain('Placeholder'));

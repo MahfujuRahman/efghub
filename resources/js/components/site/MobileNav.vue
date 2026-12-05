@@ -50,11 +50,11 @@
                     Help and contact
                 </RouterLink>
                 <RouterLink
-                    :to="{ name: 'login' }"
+                    :to="{ name: auth.authenticated ? 'account' : 'login' }"
                     class="inline-flex items-center justify-center gap-2 bg-brand px-4 py-2.5 text-sm font-semibold text-on-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                 >
-                    <SiteIcon name="lock" size="h-4 w-4" />
-                    Login
+                    <SiteIcon :name="auth.authenticated ? 'user' : 'lock'" size="h-4 w-4" />
+                    {{ auth.authenticated ? 'My account' : 'Login' }}
                 </RouterLink>
             </div>
         </div>
@@ -68,9 +68,11 @@ import SiteIcon from './SiteIcon.vue';
 import SmartLink from './SmartLink.vue';
 import { segmentLabel } from '@/route/siteNavigation.js';
 import { useActiveSegment } from '@/composables/useActiveSegment.js';
+import { useAuthStore } from '@/stores/authStore.js';
 import { useIsActiveLink, useMenu } from '@/composables/useMenu.js';
 
 const route = useRoute();
+const auth = useAuthStore();
 const activeSegment = useActiveSegment();
 const isOpen = ref(false);
 

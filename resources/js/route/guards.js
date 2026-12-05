@@ -20,7 +20,7 @@ export async function authGuard(to) {
     }
 
     if (to.meta.guest && auth.authenticated) {
-        return { path: '/' };
+        return { name: 'account' };
     }
 
     return true;
