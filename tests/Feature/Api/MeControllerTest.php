@@ -17,6 +17,7 @@ it('returns the signed-in customer in the API envelope', function (): void {
             'message' => '',
             'data' => [
                 'id' => $user->id,
+                'customer_number' => null,
                 'name' => $user->name,
                 'email' => $user->email,
                 'email_verified' => true,

@@ -30,6 +30,16 @@ return [
 
     'disks' => [
 
+        // KYC documents and signatures (SPEC §15, MOU §9). Never served over the web: every
+        // file is encrypted before it is written and only an authorised controller reads it back.
+        'kyc' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/kyc'),
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),

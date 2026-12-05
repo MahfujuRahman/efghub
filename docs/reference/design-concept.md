@@ -1,7 +1,7 @@
 # Website design concept (from client reference URLs)
 
 **Studied:** 2026-12-03 · **Pages:** the three reference URLs the client sent (UBS private-clients sustainability page, private-banking page, corporate business-account apply flow), plus the three segment home pages they link to.
-**Used for:** Phase 03 (public website + PWA), Phase 04 (registration), Phase 05–06 (application, KYC, e-signature).
+**Used for:** Phase 03 (public website + PWA), Phase 04 (account opening: registration, application, KYC, e-signature, submit).
 
 ## Ground rule — concept, not copy
 

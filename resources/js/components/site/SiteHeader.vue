@@ -37,12 +37,12 @@
                 </nav>
 
                 <RouterLink
-                    :to="{ name: 'login' }"
-                    :aria-current="route.name === 'login' ? 'page' : undefined"
+                    :to="{ name: auth.authenticated ? 'account' : 'login' }"
+                    :aria-current="['login', 'account'].includes(route.name) ? 'page' : undefined"
                     class="hidden items-center gap-2 bg-brand px-5 py-2 text-sm font-semibold text-on-accent transition-colors hover:bg-heading/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:inline-flex"
                 >
-                    <SiteIcon name="lock" size="h-4 w-4" />
-                    Login
+                    <SiteIcon :name="auth.authenticated ? 'user' : 'lock'" size="h-4 w-4" />
+                    {{ auth.authenticated ? 'My account' : 'Login' }}
                 </RouterLink>
 
                 <MobileNav />
@@ -57,6 +57,7 @@
 <script setup>
 import { RouterLink, useRoute } from 'vue-router';
 import { useSiteStore } from '@/stores/siteStore.js';
+import { useAuthStore } from '@/stores/authStore.js';
 import SegmentTabs from './SegmentTabs.vue';
 import MainNav from './MainNav.vue';
 import MobileNav from './MobileNav.vue';
@@ -64,4 +65,6 @@ import SiteIcon from './SiteIcon.vue';
 
 const route = useRoute();
 const site = useSiteStore();
+/** Signed in (known after login or a guarded page): the Login button becomes "My account". */
+const auth = useAuthStore();
 </script>

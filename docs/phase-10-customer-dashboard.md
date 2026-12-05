@@ -35,7 +35,7 @@ SPEC §2.B, §9, §11 · MOU §4.6, §6 · PROP §3.D, §3.G
 
 ### Profile and security
 - [ ] Edit contact details (sensitive changes audited)
-- [ ] Change password, manage passkeys, active sessions
+- [ ] Change password; links to passkeys and active sessions (built in Phase 05)
 
 ### Read-only enforcement (SPEC §11)
 - [ ] No customer routes or actions exist for withdrawal, transfer, payment-out, balance edit or posted-record edit

@@ -56,3 +56,12 @@ function adminPath(string $path = ''): string
 {
     return '/admin'.($path === '' ? '' : '/'.ltrim($path, '/'));
 }
+
+/**
+ * Requests as the Vue SPA sends them: from the site's own origin, so Sanctum starts a
+ * session (login and sign-up need one).
+ */
+function fromSpa(): TestCase
+{
+    return test()->withHeader('Referer', config('app.url').'/');
+}

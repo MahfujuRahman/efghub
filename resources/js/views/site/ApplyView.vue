@@ -1,32 +1,38 @@
 <template>
-    <div>
-        <header class="border-b border-line bg-section">
-            <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-                <div class="relative pl-5">
-                    <span class="absolute top-1 left-0 h-10 w-1 bg-accent" aria-hidden="true"></span>
-                    <h1 class="text-3xl leading-tight font-light tracking-tight text-heading sm:text-5xl">Open an account</h1>
-                    <p class="mt-4 text-base text-muted sm:text-lg">Choose the type of account you would like to open.</p>
-                </div>
-            </div>
-        </header>
+    <div class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+        <h1 class="text-2xl font-light tracking-tight text-heading sm:text-3xl">Open an account</h1>
+        <p class="mt-1 text-sm text-muted">Choose the account you would like to open. The application is online and takes about 15 minutes.</p>
 
-        <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16">
-            <ul class="grid gap-6 md:grid-cols-2">
-                <li v-for="option in options" :key="option.key">
-                    <RouterLink
-                        :to="option.to"
-                        class="group flex h-full items-start gap-5 border border-line-strong bg-card px-6 py-7 transition-colors hover:border-heading focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 sm:px-8"
-                    >
-                        <SiteIcon :name="option.icon" size="h-8 w-8" class="text-accent" />
-                        <span class="flex-1">
-                            <span class="block text-xl font-light text-heading">{{ option.title }}</span>
-                            <span class="mt-1 block text-sm text-muted">{{ option.description }}</span>
+        <ul class="mt-8 grid gap-4 md:grid-cols-2">
+            <li v-for="option in options" :key="option.key">
+                <RouterLink
+                    :to="option.to"
+                    class="group flex h-full flex-col border border-line bg-card transition-colors hover:border-line-strong focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                >
+                    <span class="flex-1 px-6 py-6">
+                        <span class="flex items-center gap-3">
+                            <SiteIcon :name="option.icon" size="h-6 w-6" class="text-muted" />
+                            <span class="text-lg font-medium text-heading">{{ option.title }}</span>
                         </span>
-                        <SiteIcon name="chevron-right" size="h-5 w-5" class="mt-1 text-faint transition-transform group-hover:translate-x-0.5" />
-                    </RouterLink>
-                </li>
-            </ul>
-        </div>
+                        <span class="mt-2 block text-sm text-muted">{{ option.description }}</span>
+                        <span class="mt-5 block text-xs text-muted">You will need</span>
+                        <span v-for="need in option.needs" :key="need" class="mt-1.5 flex gap-2 text-sm text-body">
+                            <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-faint" aria-hidden="true"></span>
+                            {{ need }}
+                        </span>
+                    </span>
+                    <span class="flex items-center justify-between border-t border-line px-6 py-4 text-sm font-medium text-accent">
+                        Start application
+                        <SiteIcon name="chevron-right" size="h-4 w-4" class="transition-transform group-hover:translate-x-0.5" />
+                    </span>
+                </RouterLink>
+            </li>
+        </ul>
+
+        <p class="mt-8 text-sm text-muted">
+            Already started an application?
+            <RouterLink :to="{ name: 'login' }" class="font-medium text-accent hover:underline">Log in to continue</RouterLink>
+        </p>
     </div>
 </template>
 
@@ -34,21 +40,23 @@
 import { RouterLink } from 'vue-router';
 import SiteIcon from '@/components/site/SiteIcon.vue';
 
-/** Account type choice. The pre-check wizard is Phase 05; until then each option leads to its "How to open an account" page. */
+/** Account type choice: each option starts its pre-check questions (Phase 04). */
 const options = [
     {
         key: 'individual',
         title: 'Individual account',
         description: 'For private persons',
+        needs: ['A passport, ID card or driving licence', 'A proof of address from the last 3 months', 'A phone or computer with a camera for a selfie'],
         icon: 'user',
-        to: { name: 'individual-open-account' },
+        to: { name: 'apply-type', params: { type: 'individual' } },
     },
     {
         key: 'corporate',
         title: 'Corporate account',
         description: 'For companies and organisations',
+        needs: ['The commercial register extract', 'Details of the representatives and beneficial owners', 'Your own ID as the person applying'],
         icon: 'building',
-        to: { name: 'corporate-open-account' },
+        to: { name: 'apply-type', params: { type: 'corporate' } },
     },
 ];
 </script>

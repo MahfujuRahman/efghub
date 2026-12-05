@@ -47,6 +47,7 @@ class CmsSeeder extends Seeder
             'privacy' => 'Privacy policy',
             'terms' => 'Terms and conditions',
             'install-app' => 'Install the app',
+            'account-agreement' => 'Account agreement',
         ];
 
         foreach ($pages as $slug => $title) {

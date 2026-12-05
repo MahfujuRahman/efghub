@@ -39,7 +39,7 @@ All text is **client-approved content** (PROP §3.A). Until it arrives, pages us
 | 9 | **FAQs** | `/faq` | Shared | Questions grouped by Individual / Corporate / Security / Deposits (PROP §3.A) |
 | 10 | **Security** | `/security` | Shared | How we protect accounts, passkeys, how to spot phishing (header "Security" button, SPEC §15) |
 | 11 | **Customer login** | `/login` | Shared | Login form (Phase 04) (PROP §3.A) |
-| 12 | **Apply / Open an Account** | `/apply` → choose Individual or Corporate → pre-check wizard | Both | Entry to Phase 05 flow (PROP §3.A) |
+| 12 | **Apply / Open an Account** | `/apply` → choose Individual or Corporate → pre-check wizard | Both | Entry to the Phase 04 account-opening flow (PROP §3.A) |
 | 13 | **Privacy policy** | `/privacy` | Shared | Client-approved text (PROP §3.A) |
 | 14 | **Terms and conditions** | `/terms` | Shared | Client-approved text (PROP §3.A) |
 | 15 | **Install the app** | `/install` | Shared | How to add the PWA to the home screen on Android and iPhone (SPEC §3) |
